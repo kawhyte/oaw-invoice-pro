@@ -11,6 +11,7 @@ import { WorkloadCard } from '@/components/dashboard/WorkloadCard'
 import { Suspense } from 'react'
 import { StorageCard } from '@/components/dashboard/StorageCard'
 import { StorageCardAsync } from '@/components/dashboard/StorageCardAsync'
+import { effectiveInvoiceStatus } from '@/lib/invoiceCalc'
 import { currentLoad, DEFAULT_MAX_WORKLOAD } from '@/lib/capacity'
 import { FREE_STORAGE_BYTES } from '@/lib/uploadLimits'
 import { addDaysToDate, todayInBusinessTz } from '@/lib/dates'
@@ -62,7 +63,8 @@ export default async function DashboardPage() {
 
   // Drafts aren't real receivables — the client hasn't been billed — so they're
   // excluded from every money figure on the dashboard (cards and the chart).
-  const billed = (invoices ?? []).filter((i) => i.status !== 'draft')
+  // One past its due date counts as overdue, so it is owed as well.
+  const billed = (invoices ?? []).filter((i) => effectiveInvoiceStatus(i, today) !== 'draft')
 
   // Compute stats grouped by currency (drives the Owed card + Financial chart)
   const statsMap: Record<string, { total: number; paid: number; owing: number }> = {}

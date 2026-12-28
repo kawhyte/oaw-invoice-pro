@@ -15,6 +15,7 @@ import { TaskChecklist } from '@/components/projects/TaskChecklist'
 import { BudgetTracker } from '@/components/projects/BudgetTracker'
 import { ProjectDetailHeader } from './ProjectDetailHeader'
 import { StatusChip } from '@/components/ui/StatusChip'
+import { effectiveInvoiceStatus } from '@/lib/invoiceCalc'
 import { VisibilityBadge } from '@/components/ui/VisibilityBadge'
 import { isFinalUnlocked, reviewAccess, reviewDaysLeft } from '@/lib/deliverables'
 import type { Client, ProjectFile, ProjectDeliverable, ProjectNote, ProjectTask } from '@/types'
@@ -36,7 +37,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
   const invoiceCols = {
     id: invoicesTable.id, invoice_number: invoicesTable.invoice_number, status: invoicesTable.status, total: invoicesTable.total,
-    amount_paid: invoicesTable.amount_paid, currency: invoicesTable.currency, created_at: invoicesTable.created_at, project_id: invoicesTable.project_id,
+    amount_paid: invoicesTable.amount_paid, due_date: invoicesTable.due_date, currency: invoicesTable.currency, created_at: invoicesTable.created_at, project_id: invoicesTable.project_id,
   }
   const [notes, files, allClients, invoices, tasks, deliverables, settings] = await Promise.all([
     db.select().from(project_notes).where(eq(project_notes.project_id, id)).orderBy(desc(project_notes.created_at)),
@@ -58,7 +59,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const combinedIds = [...new Set(combinedLi.map((r) => r.invoice_id))]
   const combinedInvoices = combinedIds.length
     ? await db.query.invoices.findMany({
-        columns: { id: true, invoice_number: true, status: true, total: true, amount_paid: true, currency: true, created_at: true, project_id: true },
+        columns: { id: true, invoice_number: true, status: true, total: true, amount_paid: true, due_date: true, currency: true, created_at: true, project_id: true },
         with: { invoice_line_items: { columns: { section_title: true }, orderBy: invoice_line_items.sort_order } },
         where: and(eq(invoicesTable.user_id, user.id), inArray(invoicesTable.id, combinedIds), isNull(invoicesTable.project_id)),
         orderBy: desc(invoicesTable.created_at),
@@ -234,7 +235,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                         <span className="font-mono text-sm font-medium text-[#1a1c1e]">
                           {inv.invoice_number}
                         </span>
-                        <StatusChip status={inv.status} />
+                        <StatusChip status={effectiveInvoiceStatus(inv)} />
                         {inv.project_id === null && (
                           <span className="text-xs px-2 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">
                             Combined

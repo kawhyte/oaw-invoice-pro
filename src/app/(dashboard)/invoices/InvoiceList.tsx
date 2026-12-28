@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import type { Invoice } from '@/types'
 import { StatusChip } from '@/components/ui/StatusChip'
+import { effectiveInvoiceStatus } from '@/lib/invoiceCalc'
 import { QuickPayButton } from '@/components/invoices/QuickPayButton'
 
 const ALL_STATUSES = ['draft', 'sent', 'partial', 'paid', 'overdue']
@@ -94,7 +95,7 @@ export function InvoiceList({ invoices, totalCount, page, pageSize, initialQuery
                           <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">Combined</span>
                         )}
                       </div>
-                      <StatusChip status={invoice.status} />
+                      <StatusChip status={effectiveInvoiceStatus(invoice)} />
                     </div>
                     <p className="text-sm text-[#5a5c62] mb-1">
                       {clientName(invoice)}
@@ -157,7 +158,7 @@ export function InvoiceList({ invoices, totalCount, page, pageSize, initialQuery
                         <td className="px-6 py-4 text-sm font-medium text-[#1a1c1e] text-right data-mono">{fmt(inv.total, inv.currency)}</td>
                         <td className={`px-6 py-4 text-sm font-medium text-right data-mono ${owing > 0 ? 'text-amber-600' : 'text-gray-400'}`}>{fmt(owing, inv.currency)}</td>
                         <td className="px-6 py-4">
-                          <StatusChip status={inv.status} />
+                          <StatusChip status={effectiveInvoiceStatus(inv)} />
                         </td>
                         <td className="px-6 py-4 text-right" onClick={(e) => e.stopPropagation()}>
                           <QuickPayButton invoiceId={inv.id} invoiceNumber={inv.invoice_number} total={inv.total} amountPaid={inv.amount_paid} currency={inv.currency} />

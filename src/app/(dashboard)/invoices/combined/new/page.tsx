@@ -4,14 +4,17 @@ import { requireUserPage } from '@/lib/session'
 import { notFound, redirect } from 'next/navigation'
 import Link from 'next/link'
 import { CombinedInvoiceForm } from '@/components/invoices/CombinedInvoiceForm'
-import type { BusinessSettings } from '@/types'
+import { effectiveInvoiceStatus } from '@/lib/invoiceCalc'
+import type { BusinessSettings, InvoiceStatus } from '@/types'
 
 interface RawLineItem { description: string; quantity: number; unit_price: number; sort_order: number }
 interface RawInvoice {
   id: string
   project_id: string | null
   invoice_number: string
-  status: string
+  status: InvoiceStatus
+  due_date: string | null
+  total: number
   amount_paid: number
   currency: string
   invoice_line_items: RawLineItem[]
@@ -44,7 +47,7 @@ export default async function NewCombinedInvoicePage({
 
   const projectIds = projects.map(p => p.id)
   const invoices = await db.query.invoices.findMany({
-    columns: { id: true, project_id: true, invoice_number: true, status: true, amount_paid: true, currency: true },
+    columns: { id: true, project_id: true, invoice_number: true, status: true, due_date: true, total: true, amount_paid: true, currency: true },
     with: { invoice_line_items: { columns: { description: true, quantity: true, unit_price: true, sort_order: true }, orderBy: invoice_line_items.sort_order } },
     where: and(eq(invoicesTable.user_id, user.id), inArray(invoicesTable.project_id, projectIds)),
   })
@@ -58,7 +61,7 @@ export default async function NewCombinedInvoicePage({
     const draft = own.find(inv => inv.status === 'draft')
     const billed = own
       .filter(inv => inv.status !== 'draft')
-      .map(inv => ({ invoice_number: inv.invoice_number, status: inv.status }))
+      .map(inv => ({ invoice_number: inv.invoice_number, status: effectiveInvoiceStatus(inv) }))
     return {
       id: p.id,
       title: p.title,

@@ -14,6 +14,7 @@
     "start": "next start",
     "start:prod": "dotenv -o -e .env.prod.local -- next start",
     "lint": "eslint",
+    "test": "tsx --test \"src/**/*.test.ts\"",
     "env:check": "node scripts/check-env.mjs"
   },
   "dependencies": {

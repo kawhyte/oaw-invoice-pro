@@ -4,8 +4,9 @@ import { db, clients, projects as projectsTable, invoices as invoicesTable, invo
 import { requireUserPage } from '@/lib/session'
 import Link from 'next/link'
 import { StatusChip } from '@/components/ui/StatusChip'
+import { effectiveInvoiceStatus } from '@/lib/invoiceCalc'
 import { EditClientButton } from '@/components/clients/EditClientButton'
-import type { Client } from '@/types'
+import type { Client, InvoiceStatus } from '@/types'
 
 const fmtMoney = (n: number, currency: string) =>
   `${currency} ${Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
@@ -28,7 +29,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
 
   // Invoices for this client: single-project ones (by project_id) + combined ones (by client_id).
   const invoices = await db.query.invoices.findMany({
-    columns: { id: true, invoice_number: true, status: true, total: true, amount_paid: true, currency: true, created_at: true, project_id: true },
+    columns: { id: true, invoice_number: true, status: true, total: true, amount_paid: true, due_date: true, currency: true, created_at: true, project_id: true },
     with: { invoice_line_items: { columns: { section_title: true }, orderBy: invoice_line_items.sort_order } },
     where: and(
       eq(invoicesTable.user_id, user.id),
@@ -119,7 +120,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
             <p className="text-sm text-[#8a8c94]">No invoices yet for this client.</p>
           ) : (
             <div className="divide-y divide-[#f0f0f2]">
-              {invoices.map((inv: { id: string; invoice_number: string; status: string; total: number; amount_paid: number; currency: string; project_id: string | null; invoice_line_items: { section_title: string | null }[] }) => {
+              {invoices.map((inv: { id: string; invoice_number: string; status: InvoiceStatus; total: number; amount_paid: number; due_date: string | null; currency: string; project_id: string | null; invoice_line_items: { section_title: string | null }[] }) => {
                 const owing = Number(inv.total) - Number(inv.amount_paid)
                 const combinedProjects = inv.project_id === null
                   ? [...new Set((inv.invoice_line_items ?? []).map(li => li.section_title).filter(Boolean))] as string[]
@@ -133,7 +134,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
                     <div className="min-w-0">
                       <div className="flex items-center gap-3">
                         <span className="font-mono text-sm font-medium text-[#1a1c1e]">{inv.invoice_number}</span>
-                        <StatusChip status={inv.status} />
+                        <StatusChip status={effectiveInvoiceStatus(inv)} />
                         {inv.project_id === null && (
                           <span className="text-xs px-2 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">Combined</span>
                         )}

@@ -4,6 +4,7 @@ import { InvoiceDocument } from '@/components/invoices/InvoiceDocument'
 import { resolveLogoUrl } from '@/lib/storage'
 import { and, eq } from 'drizzle-orm'
 import { db, invoices, business_settings, invoice_line_items } from '@/db'
+import { clientInvoiceStatus } from '@/lib/invoiceCalc'
 import type { BusinessSettings } from '@/types'
 
 /**
@@ -14,10 +15,13 @@ import type { BusinessSettings } from '@/types'
  * route (`/api/invoice/[id]/pdf`) and the "Save for client" server action
  * produce a byte-identical document. Returns null if the invoice isn't found
  * for this user.
+ *
+ * `forClient`: the PDF is about to reach the client, so a draft is stamped SENT.
  */
 export async function renderInvoicePdf(
   invoiceId: string,
-  userId: string
+  userId: string,
+  { forClient = false }: { forClient?: boolean } = {},
 ): Promise<{ buffer: Buffer; invoice: { invoice_number: string; project_id: string | null } } | null> {
   const [invoice, bizSettings] = await Promise.all([
     db.query.invoices.findFirst({
@@ -38,9 +42,11 @@ export async function renderInvoicePdf(
   // Logos live in a private bucket — sign a short-lived URL for the PDF renderer.
   const biz = bizSettings ? ({ ...bizSettings, logo_url: await resolveLogoUrl(bizSettings.logo_url) } as BusinessSettings) : null
 
+  const status = clientInvoiceStatus(forClient && invoice.status === 'draft' ? { ...invoice, status: 'sent' } : invoice)
+
   const buffer = await renderToBuffer(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    React.createElement(InvoiceDocument, { invoice: invoice as any, bizSettings: biz }) as any
+    React.createElement(InvoiceDocument, { invoice: { ...invoice, status } as any, bizSettings: biz }) as any
   )
 
   return { buffer: Buffer.from(buffer), invoice }

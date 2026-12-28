@@ -1,10 +1,24 @@
-import { and, desc, eq, ilike, inArray, or, type SQL } from 'drizzle-orm'
+import { and, desc, eq, gt, ilike, inArray, isNotNull, lt, not, or, type SQL } from 'drizzle-orm'
 import { db, invoices as invoicesTable, clients, projects, invoice_line_items } from '@/db'
 import { requireUserPage } from '@/lib/session'
+import { todayInBusinessTz } from '@/lib/dates'
 import type { InvoiceStatus } from '@/types'
 import { InvoiceList } from './InvoiceList'
 
 const PAGE_SIZE = 25
+
+/** effectiveInvoiceStatus() as a filter, so each status finds the rows showing that chip. */
+function statusFilter(status: InvoiceStatus): SQL {
+  const stored = eq(invoicesTable.status, status)
+  const lapsed = and(
+    isNotNull(invoicesTable.due_date),
+    lt(invoicesTable.due_date, todayInBusinessTz()),
+    gt(invoicesTable.total, invoicesTable.amount_paid),
+  )!
+  if (status === 'overdue') return or(stored, and(inArray(invoicesTable.status, ['draft', 'sent']), lapsed))!
+  if (status === 'draft' || status === 'sent') return and(stored, not(lapsed))!
+  return stored
+}
 
 export default async function InvoicesPage({
   searchParams,
@@ -20,7 +34,7 @@ export default async function InvoicesPage({
   const user = await requireUserPage()
 
   const filters: SQL[] = [eq(invoicesTable.user_id, user.id)]
-  if (status !== 'all') filters.push(eq(invoicesTable.status, status as InvoiceStatus))
+  if (status !== 'all') filters.push(statusFilter(status as InvoiceStatus))
   if (q) {
     // Search spans the invoice number, client name, and project title/location.
     const pattern = `%${q}%`
