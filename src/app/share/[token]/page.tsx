@@ -6,7 +6,8 @@ import { notFound } from 'next/navigation'
 import { StatusChip } from '@/components/ui/StatusChip'
 import { DrawingViewer } from '@/components/share/DrawingViewer'
 import { lastReviewDay, previewLinkSeconds, reviewAccess } from '@/lib/deliverables'
-import { clientInvoiceStatus } from '@/lib/invoiceCalc'
+import { clientInvoiceStatus, isInvoiceSharedWithClient, round2 } from '@/lib/invoiceCalc'
+import { formatBusinessDate } from '@/lib/dates'
 import type { ProjectFile, ProjectNote, ProjectDeliverable } from '@/types'
 
 // Re-enable pinch-zoom on the client share page only (the app shell disables it
@@ -34,7 +35,7 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
 
   if (!project) notFound()
 
-  const [notes, files, invoices, biz] = await Promise.all([
+  const [notes, files, allInvoices, biz] = await Promise.all([
     db.select().from(project_notes).where(eq(project_notes.project_id, project.id)).orderBy(asc(project_notes.created_at)),
     db.select().from(project_files)
       .where(and(eq(project_files.project_id, project.id), eq(project_files.is_client_visible, true)))
@@ -47,6 +48,8 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
     db.query.business_settings.findFirst({ columns: { business_name: true }, where: eq(business_settings.user_id, project.user_id) }),
   ])
   const businessName = biz?.business_name || 'OW Studio'
+  const savedInvoiceIds = new Set(files.map(f => f.invoice_id))
+  const invoices = allInvoices.filter(inv => isInvoiceSharedWithClient(inv, savedInvoiceIds))
 
   const filesWithUrls = await Promise.all(
     (files as ProjectFile[]).map(async (file) => ({ ...file, signedUrl: await signedGetUrl(file.storage_path, 86400) }))
@@ -203,7 +206,7 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
                 <div key={note.id} className="border-l-2 border-[#715a3e]/30 pl-4">
                   <p className="text-sm text-[#5a5c62] whitespace-pre-wrap">{note.content}</p>
                   <p className="text-xs text-[#8a8c94] mt-1">
-                    {new Date(note.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                    {formatBusinessDate(note.created_at)}
                   </p>
                 </div>
               ))}
@@ -220,14 +223,18 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
             <div className="p-6 space-y-4">
               {(invoices ?? []).map((inv: any) => {
                 const fmt = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: inv.currency }).format(n)
+                const owing = round2(inv.total - inv.amount_paid)
                 // Draft/sent are the owner's wording; to the client both simply mean unpaid.
                 const STATUS: Record<string, string> = { draft: 'Unpaid', sent: 'Unpaid', partial: 'Partially Paid', paid: 'Paid', overdue: 'Overdue' }
                 return (
                   <div key={inv.id} className="space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="font-medium text-[#5a5c62]">{inv.invoice_number}</span>
-                      <span className="text-[#8a8c94]">{STATUS[clientInvoiceStatus(inv)]}</span>
+                      <span className="text-[#5a5c62]">{STATUS[clientInvoiceStatus(inv)]}</span>
                     </div>
+                    {inv.due_date && owing > 0 && (
+                      <p className="text-xs text-[#5a5c62]">Due {dayLabel(inv.due_date)}</p>
+                    )}
                     {(inv.invoice_payments ?? []).map((p: any) => (
                       <div key={p.id} className="flex justify-between text-sm text-[#5a5c62] pl-3">
                         <span>{p.label}</span>
@@ -240,6 +247,18 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
                       <span>Total</span>
                       <span>{fmt(inv.total)}</span>
                     </div>
+                    {inv.amount_paid > 0 && (
+                      <div className="flex justify-between text-sm text-[#2a5130]">
+                        <span>Paid</span>
+                        <span>{fmt(inv.amount_paid)}</span>
+                      </div>
+                    )}
+                    {inv.amount_paid > 0 && owing > 0 && (
+                      <div className="flex justify-between text-sm font-semibold text-[#1a1c1e]">
+                        <span>Balance due</span>
+                        <span>{fmt(owing)}</span>
+                      </div>
+                    )}
                   </div>
                 )
               })}

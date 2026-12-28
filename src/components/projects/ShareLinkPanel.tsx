@@ -6,9 +6,9 @@ import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { useToast, toErrorMessage } from '@/components/ui/Toast'
 import { shareLink, whatsAppUrl } from '@/lib/share'
 
-interface Props { projectId: string; shareToken: string; showFinancials: boolean; fileCount: number; deliverableCount: number; noteCount: number; invoiceCount: number; projectTitle: string; clientName: string | null; clientPhone: string | null; origin: string }
+interface Props { projectId: string; shareToken: string; showFinancials: boolean; fileCount: number; deliverableCount: number; noteCount: number; invoiceCount: number; draftCount: number; projectTitle: string; clientName: string | null; clientPhone: string | null; origin: string }
 
-export function ShareLinkPanel({ projectId, shareToken, showFinancials, fileCount, deliverableCount, noteCount, invoiceCount, projectTitle, clientName, clientPhone, origin }: Props) {
+export function ShareLinkPanel({ projectId, shareToken, showFinancials, fileCount, deliverableCount, noteCount, invoiceCount, draftCount, projectTitle, clientName, clientPhone, origin }: Props) {
   const [copied, setCopied] = useState(false)
   const [isPending, startTransition] = useTransition()
   const confirm = useConfirm()
@@ -86,7 +86,7 @@ export function ShareLinkPanel({ projectId, shareToken, showFinancials, fileCoun
               ? <span className="text-sm text-gray-600">{noteCount} update{noteCount !== 1 ? 's' : ''}</span>
               : <span className="text-sm text-gray-400">No updates yet</span>}
           </div>
-          <div className="flex items-center justify-between px-3 py-2">
+          <div className="flex items-start justify-between px-3 py-2">
             <div className="flex items-center gap-2">
               {showFinancials
                 ? <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
@@ -94,7 +94,7 @@ export function ShareLinkPanel({ projectId, shareToken, showFinancials, fileCoun
               <span className="text-sm text-gray-700">Invoice summary</span>
             </div>
             {showFinancials
-              ? <span className="text-sm text-gray-600">{invoiceCount} invoice{invoiceCount !== 1 ? 's' : ''}</span>
+              ? <span className="text-sm text-gray-600 text-right">{invoiceCount} invoice{invoiceCount !== 1 ? 's' : ''}{draftCount > 0 && <><br /><span className="text-xs text-gray-500">{draftCount} draft{draftCount !== 1 ? 's' : ''} hidden until sent</span></>}</span>
               : <span className="text-sm text-gray-400">Off — toggle below to enable</span>}
           </div>
         </div>

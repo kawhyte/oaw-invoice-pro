@@ -1,5 +1,6 @@
 'use client'
 import { useState, useTransition } from 'react'
+import { BUSINESS_TIMEZONE } from '@/lib/dates'
 import { addNoteAction, deleteNoteAction } from '@/app/(dashboard)/projects/[id]/actions'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { useToast, toErrorMessage } from '@/components/ui/Toast'
@@ -62,7 +63,7 @@ export function ProjectNotes({ projectId, notes, showClientBadge = true }: Props
                 <div>
                   <p className="text-sm text-gray-700 whitespace-pre-wrap">{note.content}</p>
                   <p className="text-xs text-gray-400 mt-1">
-                    {new Date(note.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                    {new Date(note.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: BUSINESS_TIMEZONE })}
                   </p>
                 </div>
                 <button onClick={() => handleDelete(note.id)} disabled={isPending}

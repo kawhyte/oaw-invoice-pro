@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { StatusChip } from '@/components/ui/StatusChip'
+import { formatBusinessDate } from '@/lib/dates'
 
 interface ProjectRow {
   id: string
@@ -26,7 +27,7 @@ export function RecentProjects({ projects }: { projects: ProjectRow[] }) {
               <div>
                 <p className="text-sm font-medium text-[#1a1c1e]">{project.title}</p>
                 <p className="text-xs text-[#8a8c94] mt-0.5">
-                  {project.clients?.name ?? '—'} · {new Date(project.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                  {project.clients?.name ?? '—'} · {formatBusinessDate(project.created_at, 'short')}
                 </p>
               </div>
               <StatusChip status={project.status} />

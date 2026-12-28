@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { StatusChip } from '@/components/ui/StatusChip'
+import { formatBusinessDate } from '@/lib/dates'
 import { effectiveInvoiceStatus } from '@/lib/invoiceCalc'
 import type { InvoiceStatus } from '@/types'
 import { QuickPayButton } from '@/components/invoices/QuickPayButton'
@@ -44,7 +45,7 @@ export function RecentInvoices({ invoices }: { invoices: InvoiceRow[] }) {
                   )}
                 </p>
                 <p className="text-xs text-[#8a8c94] mt-0.5 truncate">
-                  {inv.projects?.clients?.name ?? inv.clients?.name ?? '—'} · {new Date(inv.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                  {inv.projects?.clients?.name ?? inv.clients?.name ?? '—'} · {formatBusinessDate(inv.created_at, 'short')}
                 </p>
               </div>
               {/* Phones: amount on top, chip + Mark paid underneath, so a long JMD amount never pushes the button out of the card. */}

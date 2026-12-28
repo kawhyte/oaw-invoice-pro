@@ -121,18 +121,18 @@ export function InvoiceList({ invoices, totalCount, page, pageSize, initialQuery
                 )
               })}
             </div>
-            <div className="hidden lg:block">
+            <div className="hidden lg:block overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-[#f8f9fa]">
                   <tr>
-                    <th className="px-6 py-3 text-left label-caps">Invoice #</th>
-                    <th className="px-6 py-3 text-left label-caps">Client</th>
-                    <th className="px-6 py-3 text-left label-caps">Job Type</th>
-                    <th className="px-6 py-3 text-left label-caps">Location</th>
-                    <th className="px-6 py-3 text-right label-caps">Total</th>
-                    <th className="px-6 py-3 text-right label-caps">Owing</th>
-                    <th className="px-6 py-3 text-left label-caps">Status</th>
-                    <th className="px-6 py-3"></th>
+                    <th className="px-4 py-3 text-left label-caps whitespace-nowrap">Invoice #</th>
+                    <th className="px-4 py-3 text-left label-caps">Client</th>
+                    <th className="hidden xl:table-cell px-4 py-3 text-left label-caps">Job Type</th>
+                    <th className="hidden xl:table-cell px-4 py-3 text-left label-caps">Location</th>
+                    <th className="px-4 py-3 text-right label-caps">Total</th>
+                    <th className="px-4 py-3 text-right label-caps">Owing</th>
+                    <th className="px-4 py-3 text-left label-caps">Status</th>
+                    <th className="px-4 py-3"></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
@@ -140,7 +140,7 @@ export function InvoiceList({ invoices, totalCount, page, pageSize, initialQuery
                     const owing = inv.total - inv.amount_paid
                     return (
                       <tr key={inv.id} onClick={() => router.push(`/invoices/${inv.id}`)} className="hover:bg-[#f8f9fa] cursor-pointer transition-colors">
-                        <td className="px-6 py-4 text-sm font-medium text-[#1a1c1e] data-mono">
+                        <td className="px-4 py-4 text-sm font-medium text-[#1a1c1e] data-mono whitespace-nowrap">
                           <span className="inline-flex items-center gap-2">
                             {inv.invoice_number}
                             {inv.project_id === null && (
@@ -148,19 +148,19 @@ export function InvoiceList({ invoices, totalCount, page, pageSize, initialQuery
                             )}
                           </span>
                         </td>
-                        <td className="px-6 py-4 text-sm text-[#5a5c62]">{clientName(inv)}</td>
-                        <td className="px-6 py-4 text-sm text-[#8a8c94]">
+                        <td className="px-4 py-4 text-sm text-[#5a5c62]">{clientName(inv)}</td>
+                        <td className="hidden xl:table-cell px-4 py-4 text-sm text-[#8a8c94]">
                           {inv.project_id === null
                             ? (combinedProjectNames(inv).join(' + ') || 'Multiple projects')
                             : (inv.projects?.job_type ?? '—')}
                         </td>
-                        <td className="px-6 py-4 text-sm text-[#8a8c94] max-w-32 truncate">{inv.projects?.location_address ?? '—'}</td>
-                        <td className="px-6 py-4 text-sm font-medium text-[#1a1c1e] text-right data-mono">{fmt(inv.total, inv.currency)}</td>
-                        <td className={`px-6 py-4 text-sm font-medium text-right data-mono ${owing > 0 ? 'text-amber-600' : 'text-gray-400'}`}>{fmt(owing, inv.currency)}</td>
-                        <td className="px-6 py-4">
+                        <td className="hidden xl:table-cell px-4 py-4 text-sm text-[#8a8c94] max-w-32 truncate">{inv.projects?.location_address ?? '—'}</td>
+                        <td className="px-4 py-4 text-sm font-medium text-[#1a1c1e] text-right data-mono whitespace-nowrap">{fmt(inv.total, inv.currency)}</td>
+                        <td className={`px-4 py-4 text-sm font-medium text-right data-mono whitespace-nowrap ${owing > 0 ? 'text-amber-600' : 'text-gray-400'}`}>{fmt(owing, inv.currency)}</td>
+                        <td className="px-4 py-4">
                           <StatusChip status={effectiveInvoiceStatus(inv)} />
                         </td>
-                        <td className="px-6 py-4 text-right" onClick={(e) => e.stopPropagation()}>
+                        <td className="px-4 py-4 text-right" onClick={(e) => e.stopPropagation()}>
                           <QuickPayButton invoiceId={inv.id} invoiceNumber={inv.invoice_number} total={inv.total} amountPaid={inv.amount_paid} currency={inv.currency} />
                         </td>
                       </tr>

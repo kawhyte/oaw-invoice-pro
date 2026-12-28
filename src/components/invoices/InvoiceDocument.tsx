@@ -1,5 +1,6 @@
 import { Document, Page, Text, View, StyleSheet, Image } from '@react-pdf/renderer'
 import { discountAmountFor } from '@/lib/invoiceCalc'
+import { formatBusinessDate } from '@/lib/dates'
 import type { Invoice, InvoiceLineItem, BusinessSettings } from '@/types'
 
 import { SERIF, SANS, MONO, DARK, BRONZE, BRONZE_TINT, LIME, W, MUT, LINE } from '@/components/pdf/brand'
@@ -102,8 +103,6 @@ const STATUS_LABELS: Record<string, string> = { draft: 'DRAFT', sent: 'SENT', pa
 const STATUS_COLORS: Record<string, string> = { draft: MUT, sent: '#3b82f6', partial: BRONZE, paid: '#16a34a', overdue: '#dc2626' }
 
 const fmt = (n: number, c: string) => new Intl.NumberFormat('en-US', { style: 'currency', currency: c }).format(n)
-const fmtDate = (d: string) => new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-const fmtShort = (d: string) => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 
 interface Props {
   invoice: Invoice & {
@@ -177,12 +176,12 @@ export function InvoiceDocument({ invoice, bizSettings }: Props) {
             </View>
             <View style={S.metaRow}>
               <Text style={S.mLabel}>Invoice Date</Text>
-              <Text style={S.mValue}>{fmtDate(invoice.created_at)}</Text>
+              <Text style={S.mValue}>{formatBusinessDate(invoice.created_at)}</Text>
             </View>
             {invoice.due_date && (
               <View style={S.metaRow}>
                 <Text style={S.mLabel}>Due Date</Text>
-                <Text style={S.mValue}>{fmtShort(invoice.due_date)}</Text>
+                <Text style={S.mValue}>{formatBusinessDate(invoice.due_date, 'short')}</Text>
               </View>
             )}
             <View style={{ ...S.metaRow, marginTop: 6 }}>

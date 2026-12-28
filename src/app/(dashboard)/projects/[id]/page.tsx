@@ -15,7 +15,7 @@ import { TaskChecklist } from '@/components/projects/TaskChecklist'
 import { BudgetTracker } from '@/components/projects/BudgetTracker'
 import { ProjectDetailHeader } from './ProjectDetailHeader'
 import { StatusChip } from '@/components/ui/StatusChip'
-import { effectiveInvoiceStatus } from '@/lib/invoiceCalc'
+import { effectiveInvoiceStatus, isInvoiceSharedWithClient } from '@/lib/invoiceCalc'
 import { VisibilityBadge } from '@/components/ui/VisibilityBadge'
 import { isFinalUnlocked, reviewAccess, reviewDaysLeft } from '@/lib/deliverables'
 import type { Client, ProjectFile, ProjectDeliverable, ProjectNote, ProjectTask } from '@/types'
@@ -65,6 +65,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         orderBy: desc(invoicesTable.created_at),
       })
     : []
+  const savedInvoiceIds = new Set(files.filter(f => f.is_client_visible).map(f => f.invoice_id))
+  const sharedInvoiceCount = invoices.filter(inv => isInvoiceSharedWithClient(inv, savedInvoiceIds)).length
   const allInvoices = [...(invoices ?? []), ...(combinedInvoices ?? [])]
 
   const filesWithUrls = await Promise.all(
@@ -267,7 +269,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
       <ProjectNotes projectId={id} notes={notes as ProjectNote[]} showClientBadge={!project.is_personal} />
       {!project.is_personal && (
-        <ShareLinkPanel origin={origin} projectId={id} shareToken={project.share_token} showFinancials={project.show_financials_on_share ?? false} fileCount={filesWithUrls.filter(f => f.is_client_visible).length} deliverableCount={deliverables?.length ?? 0} noteCount={notes?.length ?? 0} invoiceCount={invoices?.length ?? 0} projectTitle={project.title} clientName={(project.clients as Pick<Client, 'name' | 'phone'> | null)?.name ?? null} clientPhone={(project.clients as Pick<Client, 'name' | 'phone'> | null)?.phone ?? null} />
+        <ShareLinkPanel origin={origin} projectId={id} shareToken={project.share_token} showFinancials={project.show_financials_on_share ?? false} fileCount={filesWithUrls.filter(f => f.is_client_visible).length} deliverableCount={deliverables?.length ?? 0} noteCount={notes?.length ?? 0} invoiceCount={sharedInvoiceCount} draftCount={invoices.length - sharedInvoiceCount} projectTitle={project.title} clientName={(project.clients as Pick<Client, 'name' | 'phone'> | null)?.name ?? null} clientPhone={(project.clients as Pick<Client, 'name' | 'phone'> | null)?.phone ?? null} />
       )}
     </div>
   )

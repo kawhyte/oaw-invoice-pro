@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { InvoiceActions } from '@/components/invoices/InvoiceActions'
 import { SeparateInvoiceButton } from '@/components/invoices/SeparateInvoiceButton'
 import { PaymentsPanel } from '@/components/invoices/PaymentsPanel'
-import { todayInBusinessTz } from '@/lib/dates'
+import { formatBusinessDate, todayInBusinessTz } from '@/lib/dates'
 import { StatusChip } from '@/components/ui/StatusChip'
 import { discountAmountFor, effectiveInvoiceStatus } from '@/lib/invoiceCalc'
 
@@ -251,12 +251,12 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
       <div className="bg-white rounded-xl border border-[#e0e0e3] shadow-card p-6 grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
         <div>
           <p className="label-caps mb-1">Date Issued</p>
-          <p className="text-[#5a5c62]">{invoice.created_at ? new Date(invoice.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '—'}</p>
+          <p className="text-[#5a5c62]">{invoice.created_at ? formatBusinessDate(invoice.created_at) : '—'}</p>
         </div>
         {invoice.due_date && (
           <div>
             <p className="label-caps mb-1">Due Date</p>
-            <p className="text-[#5a5c62]">{new Date(invoice.due_date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+            <p className="text-[#5a5c62]">{formatBusinessDate(invoice.due_date)}</p>
           </div>
         )}
         <div>

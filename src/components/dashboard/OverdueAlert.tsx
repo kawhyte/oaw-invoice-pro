@@ -19,7 +19,7 @@ export function OverdueAlert({ count, owingByCurrency }: Props) {
 
   return (
     <Link
-      href="/invoices"
+      href="/invoices?status=overdue"
       className="flex items-center gap-3 rounded-xl border border-amber-300 bg-amber-50 px-5 py-4 hover:bg-amber-100/70 transition-colors"
     >
       <div className="w-9 h-9 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
