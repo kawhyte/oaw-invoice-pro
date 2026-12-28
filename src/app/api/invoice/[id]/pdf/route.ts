@@ -8,10 +8,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const user = await getUser()
   if (!user) return new Response('Unauthorized', { status: 401 })
 
-  const result = await renderInvoicePdf(id, user.id)
+  const url = new URL(request.url)
+  const result = await renderInvoicePdf(id, user.id, { forClient: url.searchParams.get('client') === 'true' })
   if (!result) return new Response('Not found', { status: 404 })
 
-  const url = new URL(request.url)
   const isPreview = url.searchParams.get('preview') === 'true'
 
   return new Response(new Uint8Array(result.buffer), {

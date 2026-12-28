@@ -50,7 +50,7 @@ export function InvoiceActions({ invoiceId, invoiceNumber, clientName, status, s
     try {
       let file = shareFileReady
       if (!file) {
-        const res = await fetch(`/api/invoice/${invoiceId}/pdf`)
+        const res = await fetch(`/api/invoice/${invoiceId}/pdf?client=true`)
         if (!res.ok) throw new Error('Could not generate the PDF.')
         file = new File([await res.blob()], `${invoiceNumber}.pdf`, { type: 'application/pdf' })
       }
@@ -254,7 +254,7 @@ export function InvoiceActions({ invoiceId, invoiceNumber, clientName, status, s
                         </label>
                       ) : (
                         <span className="text-xs text-[#5a5c62]">
-                          Uploads to <span className="font-medium text-[#1a1c1e]">{savedTarget?.title}</span> and shares it with your client.
+                          Uploads to <span className="font-medium text-[#1a1c1e]">{savedTarget?.title}</span> and shares it with your client.{status === 'draft' && ' The invoice will be marked as sent.'}
                         </span>
                       )}
                       {saveState === 'error' && (

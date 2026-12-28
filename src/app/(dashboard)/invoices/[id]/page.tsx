@@ -9,7 +9,7 @@ import { SeparateInvoiceButton } from '@/components/invoices/SeparateInvoiceButt
 import { PaymentsPanel } from '@/components/invoices/PaymentsPanel'
 import { todayInBusinessTz } from '@/lib/dates'
 import { StatusChip } from '@/components/ui/StatusChip'
-import { discountAmountFor } from '@/lib/invoiceCalc'
+import { discountAmountFor, effectiveInvoiceStatus } from '@/lib/invoiceCalc'
 
 export default async function InvoiceDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -83,7 +83,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
           <Link href="/invoices" className="text-sm text-[#8a8c94] hover:text-[#5a5c62]">← Invoices</Link>
           <div className="flex items-center gap-2 mt-2">
             <h1 className="font-serif text-2xl font-bold text-[#1a1c1e]">{invoice.invoice_number}</h1>
-            <StatusChip status={invoice.status} />
+            <StatusChip status={effectiveInvoiceStatus(invoice)} />
             {isCombined && (
               <span className="text-xs px-2 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">
                 Combined · {sections.length} projects

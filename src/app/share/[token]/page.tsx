@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import { StatusChip } from '@/components/ui/StatusChip'
 import { DrawingViewer } from '@/components/share/DrawingViewer'
 import { lastReviewDay, previewLinkSeconds, reviewAccess } from '@/lib/deliverables'
+import { clientInvoiceStatus } from '@/lib/invoiceCalc'
 import type { ProjectFile, ProjectNote, ProjectDeliverable } from '@/types'
 
 // Re-enable pinch-zoom on the client share page only (the app shell disables it
@@ -225,7 +226,7 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
                   <div key={inv.id} className="space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="font-medium text-[#5a5c62]">{inv.invoice_number}</span>
-                      <span className="text-[#8a8c94]">{STATUS[inv.status]}</span>
+                      <span className="text-[#8a8c94]">{STATUS[clientInvoiceStatus(inv)]}</span>
                     </div>
                     {(inv.invoice_payments ?? []).map((p: any) => (
                       <div key={p.id} className="flex justify-between text-sm text-[#5a5c62] pl-3">

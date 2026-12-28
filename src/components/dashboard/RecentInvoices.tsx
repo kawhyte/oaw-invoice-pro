@@ -1,6 +1,8 @@
 'use client'
 import Link from 'next/link'
 import { StatusChip } from '@/components/ui/StatusChip'
+import { effectiveInvoiceStatus } from '@/lib/invoiceCalc'
+import type { InvoiceStatus } from '@/types'
 import { QuickPayButton } from '@/components/invoices/QuickPayButton'
 
 interface InvoiceRow {
@@ -9,7 +11,8 @@ interface InvoiceRow {
   total: number
   amount_paid: number
   currency: string
-  status: string
+  status: InvoiceStatus
+  due_date: string | null
   created_at: string
   project_id: string | null
   projects: { title: string; clients: { name: string } | null } | null
@@ -48,7 +51,7 @@ export function RecentInvoices({ invoices }: { invoices: InvoiceRow[] }) {
               <div className="flex flex-col items-end gap-1.5 shrink-0 sm:flex-row sm:items-center sm:gap-3">
                 <p className="text-sm font-medium text-[#1a1c1e] data-mono whitespace-nowrap">{fmt(inv.total, inv.currency)}</p>
                 <div className="flex items-center gap-2 sm:gap-3">
-                  <StatusChip status={inv.status} />
+                  <StatusChip status={effectiveInvoiceStatus(inv)} />
                   <QuickPayButton invoiceId={inv.id} invoiceNumber={inv.invoice_number} total={inv.total} amountPaid={inv.amount_paid} currency={inv.currency} />
                 </div>
               </div>

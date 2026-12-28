@@ -65,7 +65,7 @@ export async function createInvoiceAction(formData: FormData): Promise<string> {
       total,
       amount_paid: 0,
       due_date: dueDate,
-      status: computeStatus({ amountPaid: 0, total, dueDate, wasSent: false }),
+      status: computeStatus({ amountPaid: 0, total, wasSent: false }),
       notes: (formData.get('notes') as string) || null,
     })
     await insertLineItems(tx, created.id, lineItems)
@@ -163,7 +163,7 @@ export async function updateInvoiceAction(invoiceId: string, formData: FormData)
 
   const subtotal = lineSubtotal(lineItems)
   const { gctAmount, total } = computeTotals({ subtotal, discountType, discountValue, gctRate, additionsAmount })
-  const status = computeStatus({ amountPaid, total, dueDate, wasSent })
+  const status = computeStatus({ amountPaid, total, wasSent })
 
   // Replace items + update totals atomically: a failure keeps the old version intact.
   await db.transaction(async (tx) => {
@@ -209,6 +209,7 @@ export async function deleteInvoiceAction(id: string) {
  * Files (object storage + `project_files` table) — the same place a manual
  * upload lands, so it's immediately visible to the client on the share page.
  * Replaces any previously saved copy of this invoice (one PDF per invoice).
+ * The client can now see the bill, so a draft becomes sent.
  *
  * `projectId` is the target project: for single-project invoices it must equal
  * the invoice's project; for combined invoices it must be one of the projects
@@ -238,7 +239,7 @@ export async function uploadInvoicePdfAction(invoiceId: string, projectId: strin
     if (!lineProjectIds.has(projectId)) throw new Error('Invalid project for this invoice')
   }
 
-  const result = await renderInvoicePdf(invoiceId, user.id)
+  const result = await renderInvoicePdf(invoiceId, user.id, { forClient: true })
   if (!result) throw new Error('Not found')
 
   const storagePath = `${user.id}/${projectId}/${Date.now()}-${invoice.invoice_number}.pdf`
@@ -256,6 +257,8 @@ export async function uploadInvoicePdfAction(invoiceId: string, projectId: strin
         storage_path: storagePath,
         size_bytes: result.buffer.length,
       })
+      await tx.update(invoices).set({ status: 'sent' })
+        .where(and(eq(invoices.id, invoiceId), eq(invoices.user_id, user.id), eq(invoices.status, 'draft')))
       return k
     })
   } catch (err) {
@@ -265,7 +268,7 @@ export async function uploadInvoicePdfAction(invoiceId: string, projectId: strin
   await removeObjects(oldKeys).catch(() => {})
 
   revalidatePath(`/projects/${projectId}`)
-  revalidatePath(`/invoices/${invoiceId}`)
+  revalidateInvoice(invoiceId)
 }
 
 /**
@@ -389,7 +392,7 @@ export async function createCombinedInvoiceAction(formData: FormData): Promise<s
   const allItems = sections.flatMap(s => s.line_items)
   const subtotal = lineSubtotal(allItems)
   const { gctAmount, total } = computeTotals({ subtotal, discountType, discountValue, gctRate, additionsAmount })
-  const status = computeStatus({ amountPaid: 0, total, dueDate, wasSent: false })
+  const status = computeStatus({ amountPaid: 0, total, wasSent: false })
   if (amountPaid > total + 0.005) throw new Error('Amount already paid can’t be more than the invoice total')
 
   const absorbIds = (JSON.parse((formData.get('absorb_invoice_ids') as string) || '[]') as string[])

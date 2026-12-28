@@ -28,13 +28,13 @@ async function nextReceiptNumber(exec: Exec, userId: string): Promise<string> {
  * amount_paid always equals SUM(payments.amount).
  */
 export async function syncInvoicePaid(exec: Exec, invoiceId: string, userId: string): Promise<void> {
-  const [inv] = await exec.select({ total: invoices.total, due_date: invoices.due_date, status: invoices.status })
+  const [inv] = await exec.select({ total: invoices.total, status: invoices.status })
     .from(invoices).where(and(eq(invoices.id, invoiceId), eq(invoices.user_id, userId))).limit(1)
   if (!inv) throw new Error('Not found')
   const [{ sum }] = await exec.select({ sum: sql<string | null>`sum(${payments.amount})` })
     .from(payments).where(eq(payments.invoice_id, invoiceId))
   const amountPaid = round2(Number(sum ?? 0))
-  const status = computeStatus({ amountPaid, total: inv.total, dueDate: inv.due_date, wasSent: inv.status !== 'draft' })
+  const status = computeStatus({ amountPaid, total: inv.total, wasSent: inv.status !== 'draft' })
   await exec.update(invoices).set({ amount_paid: amountPaid, status })
     .where(and(eq(invoices.id, invoiceId), eq(invoices.user_id, userId)))
 }

@@ -65,20 +65,44 @@ export function computeTotals({
 export interface StatusInput {
   amountPaid: number
   total: number
-  dueDate: string | null
   wasSent: boolean
 }
 
-export function computeStatus({ amountPaid, total, dueDate, wasSent }: StatusInput): InvoiceStatus {
+/**
+ * The status to store. Never 'overdue': that depends on today's date, so it is
+ * worked out when the invoice is read — see effectiveInvoiceStatus().
+ */
+export function computeStatus({ amountPaid, total, wasSent }: StatusInput): InvoiceStatus {
   if (total > 0 && amountPaid >= total) return 'paid'
-  // Partial wins over overdue: "some money came in" is the more actionable
-  // signal on a row, and overdue money is independently computed from
-  // due_date on the dashboard (OverdueAlert / stats), so it is never lost.
   if (amountPaid > 0) return 'partial'
-  const today = todayInBusinessTz()
-  if (dueDate && dueDate < today) return 'overdue'
-  if (wasSent) return 'sent'
-  return 'draft'
+  return wasSent ? 'sent' : 'draft'
+}
+
+export interface StatusFields {
+  status: InvoiceStatus
+  due_date: string | null
+  total: number
+  amount_paid: number
+}
+
+/**
+ * The status the owner sees right now: an unpaid invoice past its due date is
+ * overdue, whether or not anyone has saved it since. The invoice list's status
+ * filter (invoices/page.tsx) applies the same rule in SQL.
+ *
+ * Partial wins over overdue: "some money came in" is the more actionable
+ * signal on a row, and overdue money is independently computed from due_date
+ * on the dashboard (OverdueAlert / stats), so it is never lost.
+ */
+export function effectiveInvoiceStatus(inv: StatusFields, today: string = todayInBusinessTz()): InvoiceStatus {
+  const unpaid = inv.status === 'draft' || inv.status === 'sent'
+  if (unpaid && inv.due_date && inv.due_date < today && inv.total - inv.amount_paid > 0) return 'overdue'
+  return inv.status
+}
+
+/** The same for anything a client reads: one never sent to them can't be late. */
+export function clientInvoiceStatus(inv: StatusFields, today: string = todayInBusinessTz()): InvoiceStatus {
+  return inv.status === 'draft' ? 'draft' : effectiveInvoiceStatus(inv, today)
 }
 
 /** Discount amount only — for display contexts (PDF) that have stored totals. */
