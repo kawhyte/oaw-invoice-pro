@@ -1,8 +1,13 @@
-const STAGING_REF = 'ybexqyritucfnkepthbu'
+// Same Neon branch id that scripts/check-env.mjs labels STAGING.
+const STAGING_REF = 'ep-silent-unit-b8zt7nlx'
 
+function databaseHost(): string {
+  try { return new URL(process.env.DATABASE_URL ?? '').hostname } catch { return '' }
+}
+
+/** Server component: only the label reaches the browser, never the connection string. */
 export function EnvironmentBadge() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
-  if (!url.includes(STAGING_REF)) return null
+  if (!databaseHost().startsWith(STAGING_REF)) return null
   return (
     <div
       data-env="staging"

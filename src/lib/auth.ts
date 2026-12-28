@@ -5,9 +5,8 @@ import { db } from '@/db'
 import * as authSchema from '@/db/auth-schema'
 
 // Single-owner app: one email/password account, sign-up disabled. The owner
-// account is created once by scripts/create-owner.ts with ALLOW_OWNER_SIGNUP=1
-// and OWNER_ID set to the old Supabase auth user id, so every existing
-// user_id row and storage key ("<user_id>/...") stays valid.
+// account already exists. Making one for another database needs ALLOW_OWNER_SIGNUP=1
+// and OWNER_ID set to the user_id its rows and storage keys ("<user_id>/...") use.
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: 'pg', schema: authSchema }),
   emailAndPassword: {
