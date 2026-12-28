@@ -77,18 +77,18 @@ export function ProjectDialog({ project, clients, onClose, defaultIsPersonal = f
       <div className="bg-white rounded-xl w-full max-w-lg shadow-card max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between p-6 border-b sticky top-0 bg-white">
           <h2 className="font-semibold text-gray-900">{project ? 'Edit Project' : 'New Project'}</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">✕</button>
+          <button onClick={onClose} className="text-gray-500 hover:text-gray-600">✕</button>
         </div>
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <input type="hidden" name="is_personal" value={isPersonal ? 'true' : 'false'} />
           {/* Client vs Personal toggle */}
           <div className="grid grid-cols-2 gap-1 p-1 bg-[#f8f9fa] border border-[#e0e0e3] rounded-lg">
             <button type="button" onClick={() => setIsPersonal(false)}
-              className={`py-1.5 text-sm font-medium rounded-md transition-colors ${!isPersonal ? 'bg-white text-[#1a1c1e] shadow-sm' : 'text-[#8a8c94] hover:text-[#5a5c62]'}`}>
+              className={`py-1.5 text-sm font-medium rounded-md transition-colors ${!isPersonal ? 'bg-white text-[#1a1c1e] shadow-sm' : 'text-[#6b6e75] hover:text-[#5a5c62]'}`}>
               Client Project
             </button>
             <button type="button" onClick={() => setIsPersonal(true)}
-              className={`py-1.5 text-sm font-medium rounded-md transition-colors ${isPersonal ? 'bg-white text-[#1a1c1e] shadow-sm' : 'text-[#8a8c94] hover:text-[#5a5c62]'}`}>
+              className={`py-1.5 text-sm font-medium rounded-md transition-colors ${isPersonal ? 'bg-white text-[#1a1c1e] shadow-sm' : 'text-[#6b6e75] hover:text-[#5a5c62]'}`}>
               Personal
             </button>
           </div>
@@ -102,13 +102,13 @@ export function ProjectDialog({ project, clients, onClose, defaultIsPersonal = f
               <input name="budget" type="number" min="0" step="0.01" defaultValue={project?.budget ?? ''}
                 placeholder="e.g. 500000"
                 className="w-full px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
-              <p className="text-xs text-gray-400 mt-1">Optional. Spend rolls up from your checklist item costs.</p>
+              <p className="text-xs text-gray-500 mt-1">Optional. Spend rolls up from your checklist item costs.</p>
             </div>
           ) : (
             <div>
               <label className="block text-sm font-medium text-gray-800 mb-1">Client *</label>
               <select name="client_id" required={!isPersonal} value={clientId} onChange={e => setClientId(e.target.value)}
-                className={`select-field w-full px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e] ${clientId === '' ? 'text-gray-400' : 'text-gray-900'}`}>
+                className={`select-field w-full px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e] ${clientId === '' ? 'text-gray-500' : 'text-gray-900'}`}>
                 <option value="">Select a client</option>
                 {clients.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
@@ -148,12 +148,12 @@ export function ProjectDialog({ project, clients, onClose, defaultIsPersonal = f
                 Address couldn&apos;t be geocoded — this project won&apos;t appear on the map. Try a broader address (e.g. city and parish).
               </p>
             ) : (
-              <p className="text-xs text-gray-400 mt-1">Address will be geocoded automatically for the map.</p>
+              <p className="text-xs text-gray-500 mt-1">Address will be geocoded automatically for the map.</p>
             )}
           </div>
           <div className="flex items-center justify-between pt-2">
             {project ? (
-              <button type="button" onClick={handleDelete} disabled={isPending} className="text-sm text-red-500 hover:text-red-700 disabled:opacity-50">Delete</button>
+              <button type="button" onClick={handleDelete} disabled={isPending} className="text-sm text-red-600 hover:text-red-700 disabled:opacity-50">Delete</button>
             ) : <div />}
             <div className="flex gap-2">
               <button type="button" onClick={onClose} className="px-4 py-2 text-sm text-gray-600 hover:text-gray-900">Cancel</button>

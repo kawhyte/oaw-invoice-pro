@@ -51,7 +51,7 @@ export function PaymentStagesTable({ invoiceId, payments, currency }: Props) {
             </td>
             <td className="px-6 py-4 text-right">
               <button onClick={() => toggle(p)} disabled={isPending}
-                className={`text-xs font-medium disabled:opacity-50 ${p.status === 'paid' ? 'text-gray-400 hover:text-gray-600' : 'text-[#715a3e] hover:text-[#8b7355]'}`}>
+                className={`text-xs font-medium disabled:opacity-50 ${p.status === 'paid' ? 'text-gray-500 hover:text-gray-600' : 'text-[#715a3e] hover:text-[#8b7355]'}`}>
                 {p.status === 'paid' ? 'Mark Unpaid' : 'Mark Paid'}
               </button>
             </td>

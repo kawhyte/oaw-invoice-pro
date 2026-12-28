@@ -200,7 +200,7 @@ export function InvoiceForm({ projects, bizSettings, invoice, editMode }: Invoic
                   {projects.map(p => <option key={p.id} value={p.id}>{p.title} — {p.clients?.name}</option>)}
                 </select>
                 {errors.project && <p className="text-xs text-red-600 mt-1">{errors.project}</p>}
-                <p className="text-xs text-[#8a8c94] mt-1">
+                <p className="text-xs text-[#6b6e75] mt-1">
                   Job not listed? <Link href="/projects" className="text-[#715a3e] underline">Create the project first</Link>, then come back.
                 </p>
               </>
@@ -214,17 +214,17 @@ export function InvoiceForm({ projects, bizSettings, invoice, editMode }: Invoic
 
         {!editMode && selectedProject && (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm bg-[#f8f9fa] rounded-lg p-3">
-            <div><span className="text-[#8a8c94]">Client:</span> <span className="font-medium text-[#1a1c1e]">{selectedProject.clients?.name}</span></div>
-            {selectedProject.job_type && <div><span className="text-[#8a8c94]">Job Type:</span> <span className="font-medium text-[#1a1c1e]">{selectedProject.job_type}</span></div>}
-            {selectedProject.location_address && <div><span className="text-[#8a8c94]">Location:</span> <span className="font-medium text-[#1a1c1e]">{selectedProject.location_address}</span></div>}
+            <div><span className="text-[#6b6e75]">Client:</span> <span className="font-medium text-[#1a1c1e]">{selectedProject.clients?.name}</span></div>
+            {selectedProject.job_type && <div><span className="text-[#6b6e75]">Job Type:</span> <span className="font-medium text-[#1a1c1e]">{selectedProject.job_type}</span></div>}
+            {selectedProject.location_address && <div><span className="text-[#6b6e75]">Location:</span> <span className="font-medium text-[#1a1c1e]">{selectedProject.location_address}</span></div>}
           </div>
         )}
 
         {editMode && invoiceProject && (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm bg-[#f8f9fa] rounded-lg p-3">
-            <div><span className="text-[#8a8c94]">Client:</span> <span className="font-medium text-[#1a1c1e]">{invoiceProject.clients?.name}</span></div>
-            {invoiceProject.job_type && <div><span className="text-[#8a8c94]">Job Type:</span> <span className="font-medium text-[#1a1c1e]">{invoiceProject.job_type}</span></div>}
-            {invoiceProject.location_address && <div><span className="text-[#8a8c94]">Location:</span> <span className="font-medium text-[#1a1c1e]">{invoiceProject.location_address}</span></div>}
+            <div><span className="text-[#6b6e75]">Client:</span> <span className="font-medium text-[#1a1c1e]">{invoiceProject.clients?.name}</span></div>
+            {invoiceProject.job_type && <div><span className="text-[#6b6e75]">Job Type:</span> <span className="font-medium text-[#1a1c1e]">{invoiceProject.job_type}</span></div>}
+            {invoiceProject.location_address && <div><span className="text-[#6b6e75]">Location:</span> <span className="font-medium text-[#1a1c1e]">{invoiceProject.location_address}</span></div>}
           </div>
         )}
 
@@ -240,7 +240,7 @@ export function InvoiceForm({ projects, bizSettings, invoice, editMode }: Invoic
             <div className="flex items-end pb-1">
               <label className="flex items-center gap-2 cursor-pointer select-none">
                 <button type="button" onClick={() => setUseGct(v => !v)}
-                  className={`relative w-9 h-5 rounded-full transition-colors ${useGct ? 'bg-[#715a3e]' : 'bg-gray-300'}`}>
+                  className={`tap w-9 h-5 rounded-full transition-colors ${useGct ? 'bg-[#715a3e]' : 'bg-gray-300'}`}>
                   <span className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${useGct ? 'translate-x-4' : ''}`} />
                 </button>
                 <span className="text-sm text-[#5a5c62]">Apply GCT (15%)</span>
@@ -255,7 +255,7 @@ export function InvoiceForm({ projects, bizSettings, invoice, editMode }: Invoic
         <h2 className="label-caps">Line Items</h2>
         {errors.items && <p className="text-sm text-red-600">{errors.items}</p>}
         <div className="space-y-2">
-          <div className="hidden sm:grid grid-cols-12 gap-2 text-xs font-medium text-[#8a8c94] px-1">
+          <div className="hidden sm:grid grid-cols-12 gap-2 text-xs font-medium text-[#6b6e75] px-1">
             <span className="col-span-5">Description</span>
             <span className="col-span-2 text-center">Qty</span>
             <span className="col-span-3">Unit Price</span>
@@ -272,13 +272,13 @@ export function InvoiceForm({ projects, bizSettings, invoice, editMode }: Invoic
                   placeholder={`Item ${idx + 1} — description of work`} aria-label={`Item ${idx + 1} description`}
                   className={`col-span-12 sm:col-span-5 px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]`} />
                 <label className="col-span-3 sm:col-span-2">
-                  <span className="sm:hidden block text-[11px] text-[#8a8c94] mb-0.5">Qty</span>
+                  <span className="sm:hidden block text-[11px] text-[#6b6e75] mb-0.5">Qty</span>
                   <input type="number" inputMode="decimal" min="0.01" step="0.01" value={item.quantity} onChange={e => updateItem(item.tempId, 'quantity', e.target.value)}
                     aria-label={`Item ${idx + 1} quantity`}
                     className="w-full px-2 sm:px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white text-center data-mono focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
                 </label>
                 <label className="col-span-5 sm:col-span-3">
-                  <span className="sm:hidden block text-[11px] text-[#8a8c94] mb-0.5">Unit price</span>
+                  <span className="sm:hidden block text-[11px] text-[#6b6e75] mb-0.5">Unit price</span>
                   <input type="number" inputMode="decimal" min="0" step="0.01" value={item.unit_price} onChange={e => updateItem(item.tempId, 'unit_price', e.target.value)}
                     placeholder="0.00" aria-label={`Item ${idx + 1} unit price`}
                     className="w-full px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white data-mono focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
@@ -286,13 +286,13 @@ export function InvoiceForm({ projects, bizSettings, invoice, editMode }: Invoic
                 <span className="col-span-3 sm:col-span-1 self-end sm:self-center pb-2 sm:pb-0 text-xs sm:text-sm text-[#5a5c62] text-right font-medium data-mono truncate">{fmt(amt)}</span>
                 <button type="button" onClick={() => setLineItems(p => p.filter(i => i.tempId !== item.tempId))}
                   disabled={lineItems.length <= 1} aria-label={`Remove item ${idx + 1}`}
-                  className="col-span-1 self-end sm:self-center pb-1.5 sm:pb-0 text-gray-400 hover:text-red-500 disabled:opacity-20 text-lg leading-none text-center">×</button>
+                  className="tap col-span-1 self-end sm:self-center pb-1.5 sm:pb-0 text-gray-500 hover:text-red-500 disabled:opacity-20 text-lg leading-none text-center">×</button>
               </div>
             )
           })}
         </div>
         <button type="button" onClick={() => setLineItems(p => [...p, newItem()])}
-          className="text-sm text-[#715a3e] hover:text-[#8b7355] font-medium">+ Add Line Item</button>
+          className="tap text-sm text-[#715a3e] hover:text-[#8b7355] font-medium">+ Add Line Item</button>
       </div>
 
       {/* Discount + Additions */}
@@ -331,14 +331,14 @@ export function InvoiceForm({ projects, bizSettings, invoice, editMode }: Invoic
           <div>
             <p className="block text-sm font-medium text-[#5a5c62] mb-1">Payments</p>
             <p className="text-sm text-[#1a1c1e]"><span className="data-mono">{fmt(amountPaidNum)}</span> received so far</p>
-            <p className="text-xs text-[#8a8c94] mt-1">Record or remove payments on the invoice page — each one gets its own receipt.</p>
+            <p className="text-xs text-[#6b6e75] mt-1">Record or remove payments on the invoice page — each one gets its own receipt.</p>
           </div>
         ) : (
           <div>
             <label className="block text-sm font-medium text-[#5a5c62] mb-1">Amount Already Paid ({currency})</label>
             <input type="number" min="0" step="0.01" value={amountPaid} onChange={e => setAmountPaid(e.target.value)}
               placeholder="0.00" className={INPUT} />
-            <p className="text-xs text-[#8a8c94] mt-1">Leave 0 if nothing has been paid yet. Anything here is recorded as a payment dated today, with a receipt.</p>
+            <p className="text-xs text-[#6b6e75] mt-1">Leave 0 if nothing has been paid yet. Anything here is recorded as a payment dated today, with a receipt.</p>
           </div>
         )}
       </div>
@@ -351,7 +351,7 @@ export function InvoiceForm({ projects, bizSettings, invoice, editMode }: Invoic
         {additionsNum > 0 && <div className="flex justify-between text-[#5a5c62]"><span>{additionsDesc || 'Additions'}</span><span className="data-mono">+ {fmt(additionsNum)}</span></div>}
         <div className="flex justify-between font-bold text-[#1a1c1e] text-base pt-2 border-t border-[#e0e0e3]"><span>Total</span><span className="data-mono">{fmt(total)}</span></div>
         {amountPaidNum > 0 && <div className="flex justify-between text-[#2a5130]"><span>Paid</span><span className="data-mono">{fmt(amountPaidNum)}</span></div>}
-        {amountPaidNum > 0 && <div className="flex justify-between font-semibold text-amber-600"><span>Owing</span><span className="data-mono">{fmt(owing)}</span></div>}
+        {amountPaidNum > 0 && <div className="flex justify-between font-semibold text-amber-700"><span>Owing</span><span className="data-mono">{fmt(owing)}</span></div>}
       </div>
 
       <div className="flex items-center gap-3">

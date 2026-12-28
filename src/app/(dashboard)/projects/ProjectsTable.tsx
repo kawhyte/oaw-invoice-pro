@@ -62,12 +62,12 @@ export function ProjectsTable({ projects, clients }: Props) {
         <button onClick={() => setTab('client')}
           className={`py-2 text-sm font-medium rounded-lg transition-colors ${!isPersonal ? 'bg-[#715a3e] text-white' : 'text-[#5a5c62] hover:bg-[#f8f9fa]'}`}>
           Client Projects
-          <span className={`ml-1.5 text-xs ${!isPersonal ? 'text-white/70' : 'text-[#8a8c94]'}`}>{clientProjects.length}</span>
+          <span className={`ml-1.5 text-xs ${!isPersonal ? 'text-white/70' : 'text-[#6b6e75]'}`}>{clientProjects.length}</span>
         </button>
         <button onClick={() => setTab('personal')}
           className={`py-2 text-sm font-medium rounded-lg transition-colors ${isPersonal ? 'bg-[#715a3e] text-white' : 'text-[#5a5c62] hover:bg-[#f8f9fa]'}`}>
           Personal
-          <span className={`ml-1.5 text-xs ${isPersonal ? 'text-white/70' : 'text-[#8a8c94]'}`}>{personalProjects.length}</span>
+          <span className={`ml-1.5 text-xs ${isPersonal ? 'text-white/70' : 'text-[#6b6e75]'}`}>{personalProjects.length}</span>
         </button>
       </div>
 
@@ -82,10 +82,10 @@ export function ProjectsTable({ projects, clients }: Props) {
         </div>
         <div className="px-4 sm:px-6 py-3 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#8a8c94] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#6b6e75] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input type="search" value={query} onChange={e => setQuery(e.target.value)}
               placeholder="Search all projects, clients, addresses…" aria-label="Search projects"
-              className="w-full pl-9 pr-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white placeholder:text-[#8a8c94] focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
+              className="w-full pl-9 pr-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white placeholder:text-[#6b6e75] focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
           </div>
           {!searching && (
             <div className="flex gap-1 overflow-x-auto" role="tablist" aria-label="Project status">
@@ -95,7 +95,7 @@ export function ProjectsTable({ projects, clients }: Props) {
                 return (
                   <button key={v.value} role="tab" aria-selected={on} onClick={() => setView(v.value)}
                     className={`px-3 py-1.5 text-sm rounded-full whitespace-nowrap transition-colors ${on ? 'bg-[#f5ede4] text-[#715a3e] font-medium' : 'text-[#5a5c62] hover:bg-[#f8f9fa]'}`}>
-                    {v.label} <span className={on ? 'text-[#715a3e]/70' : 'text-[#8a8c94]'}>{count}</span>
+                    {v.label} <span className={on ? 'text-[#715a3e]/70' : 'text-[#6b6e75]'}>{count}</span>
                   </button>
                 )
               })}
@@ -103,7 +103,7 @@ export function ProjectsTable({ projects, clients }: Props) {
           )}
         </div>
         {visible.length === 0 ? (
-          <div className="px-6 py-12 text-center text-gray-400 text-sm">
+          <div className="px-6 py-12 text-center text-gray-500 text-sm">
             {emptyText}
           </div>
         ) : (
@@ -133,7 +133,7 @@ export function ProjectsTable({ projects, clients }: Props) {
                         style={{ background: project.lat ? '#715a3e' : '#d1d5db' }}
                         title={project.lat ? 'Shown on map' : 'Not geocoded — not on map'}
                       />
-                      <p className="text-xs text-[#8a8c94] truncate">{project.location_address}</p>
+                      <p className="text-xs text-[#6b6e75] truncate">{project.location_address}</p>
                     </div>
                   )}
                 </Link>
@@ -163,7 +163,7 @@ export function ProjectsTable({ projects, clients }: Props) {
                       <td className="px-6 py-4">
                         <StatusChip status={p.status} />
                       </td>
-                      <td className="px-6 py-4 text-sm text-[#8a8c94]">
+                      <td className="px-6 py-4 text-sm text-[#6b6e75]">
                         {p.location_address ? (
                           <span className="inline-flex items-center gap-1.5">
                             <span

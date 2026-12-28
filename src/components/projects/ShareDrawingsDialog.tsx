@@ -87,7 +87,7 @@ export function ShareDrawingsDialog({ projectId, drawings, initialIds, share, on
         className="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl max-h-[92dvh] flex flex-col">
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#e0e0e3] shrink-0">
           <h3 className="font-semibold text-[#1a1c1e]">{saved ? 'Ready to send' : 'Share drawings'}</h3>
-          <button onClick={onClose} disabled={!!busy} aria-label="Close" className="p-1 text-[#8a8c94] hover:text-[#1a1c1e] disabled:opacity-40"><X className="w-5 h-5" /></button>
+          <button onClick={onClose} disabled={!!busy} aria-label="Close" className="p-1 text-[#6b6e75] hover:text-[#1a1c1e] disabled:opacity-40"><X className="w-5 h-5" /></button>
         </div>
 
         {saved ? (
@@ -101,7 +101,7 @@ export function ShareDrawingsDialog({ projectId, drawings, initialIds, share, on
               <button onClick={handleCopy} className={sendCls}>{copied ? '✓ Copied' : 'Copy link'}</button>
               <button onClick={handleShare} className={sendCls}>More…</button>
             </div>
-            {error && <p className="text-xs text-red-500">{error}</p>}
+            {error && <p className="text-xs text-red-600">{error}</p>}
             <button onClick={onClose} className="btn-primary w-full py-2.5 text-sm">Done</button>
           </div>
         ) : (
@@ -122,11 +122,11 @@ export function ShareDrawingsDialog({ projectId, drawings, initialIds, share, on
                 <legend className="label-caps mb-2">How much they can see</legend>
                 <button type="button" aria-pressed={level === 'basic'} onClick={() => setLevel('basic')} className={optionCls(level === 'basic')}>
                   <span className="block text-sm font-medium text-[#1a1c1e]">Basic preview</span>
-                  <span className="block text-xs text-[#8a8c94]">The layout. Small text stays hard to read.</span>
+                  <span className="block text-xs text-[#6b6e75]">The layout. Small text stays hard to read.</span>
                 </button>
                 <button type="button" aria-pressed={level === 'detail'} onClick={() => setLevel('detail')} className={optionCls(level === 'detail')}>
                   <span className="block text-sm font-medium text-[#1a1c1e]">Full detail</span>
-                  <span className="block text-xs text-[#8a8c94]">Every dimension, with zoom and a light SAMPLE watermark.</span>
+                  <span className="block text-xs text-[#6b6e75]">Every dimension, with zoom and a light SAMPLE watermark.</span>
                 </button>
                 {level === 'detail' && payments.length > 0 && (
                   <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
@@ -134,7 +134,7 @@ export function ShareDrawingsDialog({ projectId, drawings, initialIds, share, on
                   </div>
                 )}
                 {toBuild.length > 0 && (
-                  <p className="text-xs text-[#8a8c94]">The sharp version is made on this device the first time, so keep the app open until it finishes.</p>
+                  <p className="text-xs text-[#6b6e75]">The sharp version is made on this device the first time, so keep the app open until it finishes.</p>
                 )}
               </fieldset>
 
@@ -152,25 +152,25 @@ export function ShareDrawingsDialog({ projectId, drawings, initialIds, share, on
                   </label>
                   <button type="button" aria-pressed={noLimit} onClick={() => setNoLimit(true)} className={chipCls(noLimit)}>No limit</button>
                 </div>
-                {!daysOk && <p className="text-xs text-red-500 mt-1">Enter 1 to {MAX_REVIEW_DAYS} days.</p>}
-                <p className="text-xs text-[#8a8c94] mt-2">Counts from today. When time is up only these drawings close; the rest of the link keeps working.</p>
+                {!daysOk && <p className="text-xs text-red-600 mt-1">Enter 1 to {MAX_REVIEW_DAYS} days.</p>}
+                <p className="text-xs text-[#6b6e75] mt-2">Counts from today. When time is up only these drawings close; the rest of the link keeps working.</p>
               </fieldset>
 
               {level === 'detail' && (
                 <label className="flex items-start justify-between gap-4 cursor-pointer">
                   <span>
                     <span className="block text-sm font-medium text-[#1a1c1e]">Allow sample download</span>
-                    <span className="block text-xs text-[#8a8c94]">A watermarked PDF. Once downloaded, it can’t be taken back.</span>
+                    <span className="block text-xs text-[#6b6e75]">A watermarked PDF. Once downloaded, it can’t be taken back.</span>
                   </span>
                   <button type="button" role="switch" aria-checked={download} aria-label="Allow sample download" disabled={!!busy} onClick={() => setDownload(v => !v)}
-                    className={`relative w-9 h-5 mt-0.5 shrink-0 rounded-full transition-colors ${download ? 'bg-[#715a3e]' : 'bg-gray-300'}`}>
+                    className={`tap w-9 h-5 mt-0.5 shrink-0 rounded-full transition-colors ${download ? 'bg-[#715a3e]' : 'bg-gray-300'}`}>
                     <span className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${download ? 'translate-x-4' : ''}`} />
                   </button>
                 </label>
               )}
             </div>
             <div className="p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-[#e0e0e3] shrink-0 space-y-2">
-              {error && <p className="text-xs text-red-500">{error}</p>}
+              {error && <p className="text-xs text-red-600">{error}</p>}
               <button onClick={handleSave} disabled={!!busy || ids.length === 0 || !daysOk}
                 className="btn-primary w-full py-2.5 text-sm disabled:opacity-50">{busy ?? 'Save and share'}</button>
             </div>

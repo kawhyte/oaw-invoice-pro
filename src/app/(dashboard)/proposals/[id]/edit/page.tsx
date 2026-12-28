@@ -25,7 +25,7 @@ export default async function EditProposalPage({ params }: { params: Promise<{ i
       <div className="mb-6">
         <h1 className="font-serif text-2xl font-bold text-[#1a1c1e]">Edit {proposal.proposal_number}</h1>
         {proposal.status !== 'draft' && (
-          <p className="text-sm text-[#8a8c94] mt-0.5">Your client keeps seeing the last sent version until you tap Send again.</p>
+          <p className="text-sm text-[#6b6e75] mt-0.5">Your client keeps seeing the last sent version until you tap Send again.</p>
         )}
       </div>
       <ProposalForm clients={clientRows} proposal={proposal} />

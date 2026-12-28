@@ -45,7 +45,7 @@ export function ConvertProposalDialog({ proposalId, recipientName, isNewClient, 
             <li>A draft invoice for <span className="data-mono">{total}</span></li>
             {drawingCount > 0 && <li>{drawingCount} drawing{drawingCount === 1 ? '' : 's'} moved to the project, unlocking when the invoice is paid</li>}
           </ul>
-          <p className="text-xs text-[#8a8c94] mt-2">The proposal becomes read-only.</p>
+          <p className="text-xs text-[#6b6e75] mt-2">The proposal becomes read-only.</p>
         </div>
         <label className="block">
           <span className="block text-sm font-medium text-[#5a5c62] mb-1">Date work started</span>

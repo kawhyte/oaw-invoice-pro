@@ -36,8 +36,8 @@ export function InvoicePDFPreview({ invoiceId }: { invoiceId: string }) {
         <Document
           file={`/api/invoice/${invoiceId}/pdf?preview=true`}
           onLoadSuccess={({ numPages }) => setNumPages(numPages)}
-          loading={<span className="text-sm text-[#8a8c94]">Loading preview…</span>}
-          error={<span className="text-sm text-red-500">Failed to load PDF.</span>}
+          loading={<span className="text-sm text-[#6b6e75]">Loading preview…</span>}
+          error={<span className="text-sm text-red-600">Failed to load PDF.</span>}
           className="flex flex-col items-center gap-4"
         >
           {Array.from({ length: numPages }, (_, i) => (

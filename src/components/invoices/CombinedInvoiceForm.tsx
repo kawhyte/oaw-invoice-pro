@@ -167,7 +167,7 @@ export function CombinedInvoiceForm({ client, projects, bizSettings }: Props) {
               <option value="JMD">JMD</option>
               <option value="USD">USD</option>
             </select>
-            <p className="text-xs text-[#8a8c94] mt-1">All projects are billed in one currency.</p>
+            <p className="text-xs text-[#6b6e75] mt-1">All projects are billed in one currency.</p>
           </div>
           <div>
             <label className="block text-sm font-medium text-[#5a5c62] mb-1">Due Date</label>
@@ -177,7 +177,7 @@ export function CombinedInvoiceForm({ client, projects, bizSettings }: Props) {
         {currency === 'JMD' && (
           <label className="flex items-center gap-2 cursor-pointer select-none">
             <button type="button" onClick={() => setUseGct(v => !v)}
-              className={`relative w-9 h-5 rounded-full transition-colors ${useGct ? 'bg-[#715a3e]' : 'bg-gray-300'}`}>
+              className={`tap w-9 h-5 rounded-full transition-colors ${useGct ? 'bg-[#715a3e]' : 'bg-gray-300'}`}>
               <span className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${useGct ? 'translate-x-4' : ''}`} />
             </button>
             <span className="text-sm text-[#5a5c62]">Apply GCT (15%) to the combined total</span>
@@ -208,7 +208,7 @@ export function CombinedInvoiceForm({ client, projects, bizSettings }: Props) {
 
               {p.billed.length > 0 && (
                 <div className="px-6 py-2 bg-[#f8f9fa] border-b border-gray-100 flex flex-wrap items-center gap-2">
-                  <span className="text-xs text-[#8a8c94]">Already billed (not included):</span>
+                  <span className="text-xs text-[#6b6e75]">Already billed (not included):</span>
                   {p.billed.map(b => (
                     <span key={b.invoice_number} className="inline-flex items-center gap-1">
                       <span className="font-mono text-xs text-[#5a5c62]">{b.invoice_number}</span>
@@ -220,7 +220,7 @@ export function CombinedInvoiceForm({ client, projects, bizSettings }: Props) {
 
               {isSel && (
                 <div className="p-6 space-y-3">
-                  <div className="grid grid-cols-12 gap-2 text-xs font-medium text-[#8a8c94] px-1">
+                  <div className="grid grid-cols-12 gap-2 text-xs font-medium text-[#6b6e75] px-1">
                     <span className="col-span-5">Description</span>
                     <span className="col-span-2 text-center">Qty</span>
                     <span className="col-span-3">Unit Price</span>
@@ -241,11 +241,11 @@ export function CombinedInvoiceForm({ client, projects, bizSettings }: Props) {
                           className="col-span-3 px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white data-mono focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
                         <span className="col-span-1 text-sm text-[#5a5c62] text-right font-medium data-mono">{fmt(amt)}</span>
                         <button type="button" onClick={() => removeItem(p.id, item.tempId)}
-                          disabled={itemsByProject[p.id].length <= 1} className="col-span-1 text-gray-400 hover:text-red-500 disabled:opacity-20 text-lg leading-none text-center">×</button>
+                          disabled={itemsByProject[p.id].length <= 1} aria-label="Remove item" className="tap col-span-1 text-gray-500 hover:text-red-500 disabled:opacity-20 text-lg leading-none text-center">×</button>
                       </div>
                     )
                   })}
-                  <button type="button" onClick={() => addItem(p.id)} className="text-sm text-[#715a3e] hover:text-[#8b7355] font-medium">+ Add Line Item</button>
+                  <button type="button" onClick={() => addItem(p.id)} className="tap text-sm text-[#715a3e] hover:text-[#8b7355] font-medium">+ Add Line Item</button>
                 </div>
               )}
             </div>
@@ -283,7 +283,7 @@ export function CombinedInvoiceForm({ client, projects, bizSettings }: Props) {
         <div>
           <label className="block text-sm font-medium text-[#5a5c62] mb-1">Amount Already Paid ({currency})</label>
           <input type="number" min="0" step="0.01" value={amountPaid} onChange={e => setAmountPaid(e.target.value)} placeholder="0.00" className={INPUT} />
-          <p className="text-xs text-[#8a8c94] mt-1">Leave 0 if nothing has been paid yet. Anything here is recorded as a payment dated today, with a receipt.</p>
+          <p className="text-xs text-[#6b6e75] mt-1">Leave 0 if nothing has been paid yet. Anything here is recorded as a payment dated today, with a receipt.</p>
         </div>
       </div>
 
@@ -298,7 +298,7 @@ export function CombinedInvoiceForm({ client, projects, bizSettings }: Props) {
         {additionsNum > 0 && <div className="flex justify-between text-[#5a5c62]"><span>{additionsDesc || 'Additions'}</span><span className="data-mono">+ {fmt(additionsNum)}</span></div>}
         <div className="flex justify-between font-bold text-[#1a1c1e] text-base pt-2 border-t border-[#e0e0e3]"><span>Total</span><span className="data-mono">{fmt(total)}</span></div>
         {amountPaidNum > 0 && <div className="flex justify-between text-[#2a5130]"><span>Paid</span><span className="data-mono">{fmt(amountPaidNum)}</span></div>}
-        {amountPaidNum > 0 && <div className="flex justify-between font-semibold text-amber-600"><span>Owing</span><span className="data-mono">{fmt(owing)}</span></div>}
+        {amountPaidNum > 0 && <div className="flex justify-between font-semibold text-amber-700"><span>Owing</span><span className="data-mono">{fmt(owing)}</span></div>}
       </div>
 
       {draftsToReplace.length > 0 && (

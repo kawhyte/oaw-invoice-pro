@@ -19,7 +19,7 @@ export function ClientsTable({ clients }: { clients: Client[] }) {
           </button>
         </div>
         {clients.length === 0 ? (
-          <div className="px-6 py-12 text-center text-gray-400 text-sm">No clients yet. Add your first client.</div>
+          <div className="px-6 py-12 text-center text-gray-500 text-sm">No clients yet. Add your first client.</div>
         ) : (
           <>
             <div className="block lg:hidden space-y-3 p-4">
@@ -37,8 +37,8 @@ export function ClientsTable({ clients }: { clients: Client[] }) {
                       </span>
                     )}
                   </div>
-                  {client.email && <p className="text-sm text-[#8a8c94] mt-1">{client.email}</p>}
-                  {client.phone && <p className="text-sm text-[#8a8c94]">{client.phone}</p>}
+                  {client.email && <p className="text-sm text-[#6b6e75] mt-1">{client.email}</p>}
+                  {client.phone && <p className="text-sm text-[#6b6e75]">{client.phone}</p>}
                 </div>
               ))}
             </div>

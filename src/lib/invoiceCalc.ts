@@ -100,6 +100,15 @@ export function effectiveInvoiceStatus(inv: StatusFields, today: string = todayI
   return inv.status
 }
 
+/**
+ * Whether the client's payment summary lists this invoice. Drafts are private
+ * until sent, except one whose PDF the client already has in Documents (shared
+ * before saving for the client marked it as sent).
+ */
+export function isInvoiceSharedWithClient(inv: { id: string; status: InvoiceStatus }, savedInvoiceIds: ReadonlySet<string | null>): boolean {
+  return inv.status !== 'draft' || savedInvoiceIds.has(inv.id)
+}
+
 /** The same for anything a client reads: one never sent to them can't be late. */
 export function clientInvoiceStatus(inv: StatusFields, today: string = todayInBusinessTz()): InvoiceStatus {
   return inv.status === 'draft' ? 'draft' : effectiveInvoiceStatus(inv, today)

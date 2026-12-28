@@ -53,7 +53,7 @@ export function ProjectStatusActions({ projectId, status }: { projectId: string;
       <button onClick={() => set('on_hold', 'Job put on hold')} disabled={isPending} className={OUTLINE}>
         Put on hold
       </button>
-      <button onClick={() => set('complete', 'Job marked complete')} disabled={isPending} className={PRIMARY}>
+      <button onClick={() => set('complete', 'Job marked complete')} disabled={isPending} className={OUTLINE}>
         {isPending ? 'Saving...' : 'Mark complete'}
       </button>
     </>

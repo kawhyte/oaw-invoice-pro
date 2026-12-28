@@ -30,7 +30,7 @@ export function MobileNav() {
               key={href}
               href={href}
               className={`flex flex-col items-center justify-center flex-1 py-2 gap-1 text-xs font-medium transition-colors ${
-                isActive ? 'text-[#715a3e]' : 'text-[#8a8c94]'
+                isActive ? 'text-[#715a3e]' : 'text-[#6b6e75]'
               }`}
             >
               <Icon size={22} strokeWidth={1.5} />
@@ -42,7 +42,7 @@ export function MobileNav() {
         <button
           onClick={() => setSheetOpen(true)}
           className={`flex flex-col items-center justify-center flex-1 py-2 gap-1 text-xs font-medium transition-colors ${
-            sheetOpen ? 'text-[#715a3e]' : 'text-[#8a8c94]'
+            sheetOpen ? 'text-[#715a3e]' : 'text-[#6b6e75]'
           }`}
         >
           <Menu size={22} strokeWidth={1.5} />

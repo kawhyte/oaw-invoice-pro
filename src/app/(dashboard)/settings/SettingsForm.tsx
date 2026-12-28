@@ -88,7 +88,7 @@ export function SettingsForm({ settings }: { settings: BusinessSettings | null }
             </label>
             {logoUrl && (
               <button type="button" onClick={handleRemoveLogo} disabled={isPending}
-                className="text-xs text-red-500 hover:text-red-700 text-left disabled:opacity-50">
+                className="tap text-xs text-red-600 hover:text-red-700 text-left disabled:opacity-50">
                 Remove
               </button>
             )}
@@ -96,12 +96,12 @@ export function SettingsForm({ settings }: { settings: BusinessSettings | null }
         </div>
         <div className="mt-2 space-y-0.5">
           <p className="text-xs text-gray-500 font-medium">Logo requirements:</p>
-          <p className="text-xs text-gray-400">• PNG preferred (supports transparent background)</p>
-          <p className="text-xs text-gray-400">• Square logo: min 400×400px</p>
-          <p className="text-xs text-gray-400">• Wide logo: min 600×200px</p>
-          <p className="text-xs text-gray-400">• Max file size: 2MB</p>
+          <p className="text-xs text-gray-500">• PNG preferred (supports transparent background)</p>
+          <p className="text-xs text-gray-500">• Square logo: min 400×400px</p>
+          <p className="text-xs text-gray-500">• Wide logo: min 600×200px</p>
+          <p className="text-xs text-gray-500">• Max file size: 2MB</p>
         </div>
-        {logoError && <p className="text-xs text-red-500 mt-1">{logoError}</p>}
+        {logoError && <p className="text-xs text-red-600 mt-1">{logoError}</p>}
       </div>
 
       {/* Fields */}

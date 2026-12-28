@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { StatusChip } from '@/components/ui/StatusChip'
+import { formatBusinessDate } from '@/lib/dates'
 import { effectiveInvoiceStatus } from '@/lib/invoiceCalc'
 import type { InvoiceStatus } from '@/types'
 import { QuickPayButton } from '@/components/invoices/QuickPayButton'
@@ -27,10 +28,10 @@ export function RecentInvoices({ invoices }: { invoices: InvoiceRow[] }) {
     <div className="bg-white rounded-xl border border-[#e0e0e3] shadow-card overflow-hidden">
       <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
         <h2 className="text-sm font-semibold text-[#1a1c1e]">Recent Invoices</h2>
-        <Link href="/invoices" className="text-sm text-[#715a3e] hover:text-[#8b7355] font-medium">View all →</Link>
+        <Link href="/invoices" className="tap text-sm text-[#715a3e] hover:text-[#8b7355] font-medium">View all →</Link>
       </div>
       {invoices.length === 0 ? (
-        <div className="px-6 py-8 text-center text-gray-400 text-sm">No invoices yet.</div>
+        <div className="px-6 py-8 text-center text-gray-500 text-sm">No invoices yet.</div>
       ) : (
         <div className="divide-y divide-gray-100">
           {invoices.map(inv => (
@@ -43,8 +44,8 @@ export function RecentInvoices({ invoices }: { invoices: InvoiceRow[] }) {
                     <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">Combined</span>
                   )}
                 </p>
-                <p className="text-xs text-[#8a8c94] mt-0.5 truncate">
-                  {inv.projects?.clients?.name ?? inv.clients?.name ?? '—'} · {new Date(inv.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                <p className="text-xs text-[#6b6e75] mt-0.5 truncate">
+                  {inv.projects?.clients?.name ?? inv.clients?.name ?? '—'} · {formatBusinessDate(inv.created_at, 'short')}
                 </p>
               </div>
               {/* Phones: amount on top, chip + Mark paid underneath, so a long JMD amount never pushes the button out of the card. */}

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 import {
-  clientInvoiceStatus, computeStatus, computeTotals, discountAmountFor, effectiveInvoiceStatus, lineSubtotal, round2,
+  clientInvoiceStatus, computeStatus, computeTotals, discountAmountFor, effectiveInvoiceStatus,
+  isInvoiceSharedWithClient, lineSubtotal, round2,
   type StatusFields,
 } from '@/lib/invoiceCalc'
 
@@ -72,5 +73,12 @@ describe('status', () => {
   test('a client is never told a draft is overdue', () => {
     assert.equal(clientInvoiceStatus(inv({ status: 'draft' }), today), 'draft')
     assert.equal(clientInvoiceStatus(inv({}), today), 'overdue')
+  })
+
+  test('drafts stay off the client summary unless the client already has the PDF', () => {
+    const saved = new Set(['b', null])
+    assert.equal(isInvoiceSharedWithClient({ id: 'a', status: 'draft' }, saved), false)
+    assert.equal(isInvoiceSharedWithClient({ id: 'b', status: 'draft' }, saved), true)
+    assert.equal(isInvoiceSharedWithClient({ id: 'a', status: 'sent' }, saved), true)
   })
 })

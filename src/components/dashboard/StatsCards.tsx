@@ -16,7 +16,7 @@ export function StatsCards({ owedByCurrency, overdue, invoiced30ByCurrency, acti
     {
       label: 'Owed to You',
       values: owedByCurrency.map(c => ({ currency: c.currency, value: c.owing })),
-      color: 'text-amber-600',
+      color: 'text-amber-700',
     },
     {
       label: 'Overdue',

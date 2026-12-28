@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { StatusChip } from '@/components/ui/StatusChip'
+import { formatBusinessDate } from '@/lib/dates'
 
 interface ProjectRow {
   id: string
@@ -14,10 +15,10 @@ export function RecentProjects({ projects }: { projects: ProjectRow[] }) {
     <div className="bg-white rounded-xl border border-[#e0e0e3] shadow-card overflow-hidden">
       <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
         <h2 className="text-sm font-semibold text-[#1a1c1e]">Recent Projects</h2>
-        <Link href="/projects" className="text-sm text-[#715a3e] hover:text-[#8b7355] font-medium">View all →</Link>
+        <Link href="/projects" className="tap text-sm text-[#715a3e] hover:text-[#8b7355] font-medium">View all →</Link>
       </div>
       {projects.length === 0 ? (
-        <div className="px-6 py-8 text-center text-gray-400 text-sm">No projects yet.</div>
+        <div className="px-6 py-8 text-center text-gray-500 text-sm">No projects yet.</div>
       ) : (
         <div className="divide-y divide-gray-100">
           {projects.map(project => (
@@ -25,8 +26,8 @@ export function RecentProjects({ projects }: { projects: ProjectRow[] }) {
               className="flex items-center justify-between px-6 py-4 hover:bg-[#f8f9fa] transition-colors">
               <div>
                 <p className="text-sm font-medium text-[#1a1c1e]">{project.title}</p>
-                <p className="text-xs text-[#8a8c94] mt-0.5">
-                  {project.clients?.name ?? '—'} · {new Date(project.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                <p className="text-xs text-[#6b6e75] mt-0.5">
+                  {project.clients?.name ?? '—'} · {formatBusinessDate(project.created_at, 'short')}
                 </p>
               </div>
               <StatusChip status={project.status} />

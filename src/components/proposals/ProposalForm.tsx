@@ -222,7 +222,7 @@ export function ProposalForm({ clients, proposal }: Props) {
             <div className="flex items-end pb-1">
               <label className="flex items-center gap-2 cursor-pointer select-none">
                 <button type="button" onClick={() => setUseGct(v => !v)} aria-pressed={useGct} aria-label="Apply GCT (15%)"
-                  className={`relative w-9 h-5 rounded-full transition-colors shrink-0 ${useGct ? 'bg-[#715a3e]' : 'bg-gray-300'}`}>
+                  className={`tap w-9 h-5 rounded-full transition-colors shrink-0 ${useGct ? 'bg-[#715a3e]' : 'bg-gray-300'}`}>
                   <span className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${useGct ? 'translate-x-4' : ''}`} />
                 </button>
                 <span className="text-sm text-[#5a5c62]">GCT (15%)</span>
@@ -241,7 +241,7 @@ export function ProposalForm({ clients, proposal }: Props) {
             return (
               <div key={item.tempId} className="rounded-lg border border-[#e0e0e3] bg-[#f8f9fa] p-3 grid grid-cols-6 sm:grid-cols-12 gap-2 items-end">
                 <div className="col-span-3 sm:col-span-2">
-                  <label className="block text-xs text-[#8a8c94] mb-1">Type</label>
+                  <label className="block text-xs text-[#6b6e75] mb-1">Type</label>
                   <select aria-label="Item type" value={item.category} onChange={e => updateItem(item.tempId, 'category', e.target.value)} className={`${INPUT} select-field`}>
                     {PROPOSAL_CATEGORIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
                     <option value="">Other</option>
@@ -250,20 +250,20 @@ export function ProposalForm({ clients, proposal }: Props) {
                 <div className="col-span-3 sm:col-span-1 flex justify-end sm:order-last">
                   <button type="button" onClick={() => setItems(p => p.filter(i => i.tempId !== item.tempId))}
                     disabled={items.length <= 1} aria-label="Remove item"
-                    className="px-2 py-1 text-gray-400 hover:text-red-500 disabled:opacity-20 text-xl leading-none">×</button>
+                    className="tap px-2 py-1 text-gray-500 hover:text-red-500 disabled:opacity-20 text-xl leading-none">×</button>
                 </div>
                 <div className="col-span-6 sm:col-span-4">
-                  <label className="block text-xs text-[#8a8c94] mb-1">Description</label>
+                  <label className="block text-xs text-[#6b6e75] mb-1">Description</label>
                   <input aria-label="Item description" value={item.description} onChange={e => updateItem(item.tempId, 'description', e.target.value)} maxLength={500}
                     placeholder="e.g. Site visit & measured survey" className={INPUT} />
                 </div>
                 <div className="col-span-2 sm:col-span-1">
-                  <label className="block text-xs text-[#8a8c94] mb-1">Qty</label>
+                  <label className="block text-xs text-[#6b6e75] mb-1">Qty</label>
                   <input aria-label="Quantity" type="number" inputMode="decimal" min="0.01" step="0.01" value={item.quantity}
                     onChange={e => updateItem(item.tempId, 'quantity', e.target.value)} className={`${INPUT} text-center data-mono`} />
                 </div>
                 <div className="col-span-4 sm:col-span-2">
-                  <label className="block text-xs text-[#8a8c94] mb-1">Unit price</label>
+                  <label className="block text-xs text-[#6b6e75] mb-1">Unit price</label>
                   <input aria-label="Unit price" type="number" inputMode="decimal" min="0" step="0.01" value={item.unit_price} placeholder="0.00"
                     onChange={e => updateItem(item.tempId, 'unit_price', e.target.value)} className={`${INPUT} data-mono`} />
                 </div>
@@ -273,7 +273,7 @@ export function ProposalForm({ clients, proposal }: Props) {
           })}
         </div>
         <button type="button" onClick={() => setItems(p => [...p, newItem((p[p.length - 1]?.category as ProposalItemCategory) || 'labour')])}
-          className="text-sm text-[#715a3e] hover:text-[#8b7355] font-medium">+ Add line item</button>
+          className="tap text-sm text-[#715a3e] hover:text-[#8b7355] font-medium">+ Add line item</button>
       </div>
 
       {/* Discount + additions */}

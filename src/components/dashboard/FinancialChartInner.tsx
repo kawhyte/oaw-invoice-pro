@@ -13,7 +13,7 @@ export function FinancialChartInner({ stats }: { stats: CurrencyStats[] }) {
   if (!primary || (primary.paid === 0 && primary.owing === 0)) {
     return (
       <div className="h-52 flex items-center justify-center">
-        <p className="text-sm text-gray-400">No invoice data yet</p>
+        <p className="text-sm text-gray-500">No invoice data yet</p>
       </div>
     )
   }
@@ -84,14 +84,14 @@ export function FinancialChartInner({ stats }: { stats: CurrencyStats[] }) {
                 <p className="label-caps">Paid</p>
                 <p className="data-mono text-sm text-[#1a1c1e]">
                   {s.currency} {Number(s.paid).toLocaleString()}
-                  <span className="text-[#8a8c94] ml-1 text-xs">{paidPct}%</span>
+                  <span className="text-[#6b6e75] ml-1 text-xs">{paidPct}%</span>
                 </p>
               </div>
               <div>
                 <p className="label-caps">Owing</p>
                 <p className="data-mono text-sm text-[#715a3e]">
                   {s.currency} {Number(s.owing).toLocaleString()}
-                  <span className="text-[#8a8c94] ml-1 text-xs">{owingPct}%</span>
+                  <span className="text-[#6b6e75] ml-1 text-xs">{owingPct}%</span>
                 </p>
               </div>
               <div>

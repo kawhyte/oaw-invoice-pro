@@ -85,7 +85,7 @@ export function DeliverableList({ projectId, deliverables, share }: Props) {
   }
 
   if (deliverables.length === 0) {
-    return <p className="text-sm text-gray-400">No drawings uploaded yet.</p>
+    return <p className="text-sm text-gray-500">No drawings uploaded yet.</p>
   }
 
   // Paid/released drawings are already fully open, so there's nothing to limit.
@@ -110,19 +110,19 @@ export function DeliverableList({ projectId, deliverables, share }: Props) {
                 <StatusChip status={d.unlocked ? 'unlocked' : 'locked'} />
               </div>
               <p className="text-xs mt-0.5">
-                <span className="text-[#8a8c94]">{d.page_count ? `${d.page_count} page${d.page_count !== 1 ? 's' : ''} · ` : ''}</span>
-                <span className={d.warn ? 'text-amber-700 font-medium' : 'text-[#8a8c94]'}>{d.warn ? '⚠ ' : ''}{d.gateLabel}</span>
+                <span className="text-[#6b6e75]">{d.page_count ? `${d.page_count} page${d.page_count !== 1 ? 's' : ''} · ` : ''}</span>
+                <span className={d.warn ? 'text-amber-700 font-medium' : 'text-[#6b6e75]'}>{d.warn ? '⚠ ' : ''}{d.gateLabel}</span>
               </p>
               {!d.unlocked && (
                 <>
                   <p className={`text-xs mt-0.5 ${d.ended ? 'text-amber-700 font-medium' : 'text-[#5a5c62]'}`}>{d.reviewLabel}</p>
                   <div className="flex flex-wrap gap-x-4 text-xs">
-                    <button onClick={() => setSharing([d.id])} disabled={isPending} className="py-1.5 text-[#715a3e] hover:text-[#8b7355] font-medium disabled:opacity-50">Change</button>
+                    <button onClick={() => setSharing([d.id])} disabled={isPending} className="tap py-1.5 text-[#715a3e] hover:text-[#8b7355] font-medium disabled:opacity-50">Change</button>
                     {d.limited && (
-                      <button onClick={() => run(() => extendReviewAction(projectId, d.id, EXTEND_DAYS))} disabled={isPending} className="py-1.5 text-[#715a3e] hover:text-[#8b7355] font-medium disabled:opacity-50">Extend {EXTEND_DAYS} days</button>
+                      <button onClick={() => run(() => extendReviewAction(projectId, d.id, EXTEND_DAYS))} disabled={isPending} className="tap py-1.5 text-[#715a3e] hover:text-[#8b7355] font-medium disabled:opacity-50">Extend {EXTEND_DAYS} days</button>
                     )}
                     {!d.ended && (
-                      <button onClick={() => handleEnd(d)} disabled={isPending} className="py-1.5 text-red-400 hover:text-red-600 disabled:opacity-50">End now</button>
+                      <button onClick={() => handleEnd(d)} disabled={isPending} className="tap py-1.5 text-red-600 hover:text-red-700 disabled:opacity-50">End now</button>
                     )}
                   </div>
                 </>
@@ -133,12 +133,12 @@ export function DeliverableList({ projectId, deliverables, share }: Props) {
             <label className="flex items-center gap-2 cursor-pointer select-none">
               <span className="text-xs text-[#5a5c62]">Release to client</span>
               <button type="button" role="switch" aria-checked={d.manual_unlock} onClick={() => handleToggle(d)} disabled={isPending}
-                className={`relative w-9 h-5 rounded-full transition-colors disabled:opacity-50 ${d.manual_unlock ? 'bg-[#715a3e]' : 'bg-gray-300'}`}>
+                className={`tap w-9 h-5 rounded-full transition-colors disabled:opacity-50 ${d.manual_unlock ? 'bg-[#715a3e]' : 'bg-gray-300'}`}>
                 <span className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${d.manual_unlock ? 'translate-x-4' : ''}`} />
               </button>
             </label>
             <button onClick={() => handleDelete(d)} disabled={isPending}
-              className="text-xs text-red-400 hover:text-red-600 disabled:opacity-50">Delete</button>
+              className="tap text-xs text-red-600 hover:text-red-700 disabled:opacity-50">Delete</button>
           </div>
         </div>
       ))}

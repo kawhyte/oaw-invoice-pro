@@ -46,7 +46,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <Link href="/clients" className="text-sm text-[#8a8c94] hover:text-[#5a5c62]">← Clients</Link>
+          <Link href="/clients" className="tap text-sm text-[#6b6e75] hover:text-[#5a5c62]">← Clients</Link>
           <div className="flex items-center gap-2 mt-2">
             <h1 className="font-serif text-2xl font-bold text-[#1a1c1e]">{c.name}</h1>
             {c.currency && (
@@ -73,13 +73,13 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
       <div className="bg-white rounded-xl border border-[#e0e0e3] shadow-card">
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#e0e0e3]">
           <h2 className="label-caps">Projects</h2>
-          <Link href="/projects" className="text-sm font-medium text-[#715a3e] hover:text-[#8b7355] transition-colors">
+          <Link href="/projects" className="tap text-sm font-medium text-[#715a3e] hover:text-[#8b7355] transition-colors">
             + New Project
           </Link>
         </div>
         <div className="p-6">
           {(!projects || projects.length === 0) ? (
-            <p className="text-sm text-[#8a8c94]">No projects yet for this client.</p>
+            <p className="text-sm text-[#6b6e75]">No projects yet for this client.</p>
           ) : (
             <div className="divide-y divide-[#f0f0f2]">
               {projects.map(p => (
@@ -93,7 +93,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
                     <StatusChip status={p.status} />
                   </div>
                   {p.location_address && (
-                    <span className="text-xs text-[#8a8c94] truncate hidden sm:block">{p.location_address}</span>
+                    <span className="text-xs text-[#6b6e75] truncate hidden sm:block">{p.location_address}</span>
                   )}
                 </Link>
               ))}
@@ -109,7 +109,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
           {canCombine && (
             <Link
               href={`/invoices/combined/new?clientId=${id}`}
-              className="text-sm font-medium text-[#715a3e] hover:text-[#8b7355] transition-colors"
+              className="tap text-sm font-medium text-[#715a3e] hover:text-[#8b7355] transition-colors"
             >
               + Combined Invoice
             </Link>
@@ -117,7 +117,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
         </div>
         <div className="p-6">
           {(!invoices || invoices.length === 0) ? (
-            <p className="text-sm text-[#8a8c94]">No invoices yet for this client.</p>
+            <p className="text-sm text-[#6b6e75]">No invoices yet for this client.</p>
           ) : (
             <div className="divide-y divide-[#f0f0f2]">
               {invoices.map((inv: { id: string; invoice_number: string; status: InvoiceStatus; total: number; amount_paid: number; due_date: string | null; currency: string; project_id: string | null; invoice_line_items: { section_title: string | null }[] }) => {
@@ -140,7 +140,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
                         )}
                       </div>
                       {combinedProjects.length > 0 && (
-                        <p className="text-xs text-[#8a8c94] mt-0.5 truncate">{combinedProjects.join(' + ')}</p>
+                        <p className="text-xs text-[#6b6e75] mt-0.5 truncate">{combinedProjects.join(' + ')}</p>
                       )}
                     </div>
                     <div className="text-right shrink-0">

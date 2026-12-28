@@ -51,7 +51,7 @@ export function QuickPayButton({ invoiceId, invoiceNumber, total, amountPaid, cu
           }
         })
       }}
-      className="px-2.5 py-1 text-xs font-medium text-[#715a3e] border border-[#715a3e]/30 rounded-lg hover:bg-[#f5ede4] disabled:opacity-50 transition-colors whitespace-nowrap"
+      className="tap px-2.5 py-1 text-xs font-medium text-[#715a3e] border border-[#715a3e]/30 rounded-lg hover:bg-[#f5ede4] disabled:opacity-50 transition-colors whitespace-nowrap"
     >
       {isPending ? 'Saving…' : 'Mark paid'}
     </button>

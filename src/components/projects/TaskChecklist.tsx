@@ -87,7 +87,7 @@ export function TaskChecklist({ projectId, tasks, projectStatus }: Props) {
           <VisibilityBadge variant="private" />
         </div>
         {tasks.length > 0 && (
-          <span className="text-xs text-[#8a8c94] shrink-0">{doneCount} of {tasks.length} done</span>
+          <span className="text-xs text-[#6b6e75] shrink-0">{doneCount} of {tasks.length} done</span>
         )}
       </div>
       <div className="p-6 space-y-4">
@@ -99,12 +99,12 @@ export function TaskChecklist({ projectId, tasks, projectStatus }: Props) {
         )}
         <form onSubmit={handleAdd} className="space-y-2">
           <input value={title} onChange={e => setTitle(e.target.value)} placeholder="Add a task…"
-            className="w-full px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white placeholder:text-[#8a8c94] focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
+            className="w-full px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white placeholder:text-[#6b6e75] focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
           <div className="flex flex-col sm:flex-row gap-2">
             <input type="date" value={dueDate} onChange={e => setDueDate(e.target.value)}
               className="flex-1 px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
             <input type="number" min="0" step="0.01" value={cost} onChange={e => setCost(e.target.value)} placeholder="Cost (optional)"
-              className="flex-1 px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white placeholder:text-[#8a8c94] data-mono focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
+              className="flex-1 px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white placeholder:text-[#6b6e75] data-mono focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
             <button type="submit" disabled={isPending || !title.trim()}
               className="px-4 py-2 text-sm bg-[#715a3e] text-white rounded-lg hover:bg-[#8b7355] disabled:opacity-50 whitespace-nowrap">
               Add
@@ -113,22 +113,22 @@ export function TaskChecklist({ projectId, tasks, projectStatus }: Props) {
         </form>
 
         {ordered.length === 0 ? (
-          <p className="text-sm text-gray-400">No tasks yet.</p>
+          <p className="text-sm text-gray-500">No tasks yet.</p>
         ) : (
           <ul className="divide-y divide-[#f0f0f2]">
             {ordered.map(task => (
               <li key={task.id} className="flex items-start gap-3 py-3">
                 <button type="button" onClick={() => handleToggle(task)} disabled={isPending}
                   aria-label={task.completed ? 'Mark incomplete' : 'Mark complete'}
-                  className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${task.completed ? 'bg-[#715a3e] border-[#715a3e] text-white' : 'border-[#cfcfd4] hover:border-[#715a3e]'}`}>
+                  className={`tap mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${task.completed ? 'bg-[#715a3e] border-[#715a3e] text-white' : 'border-[#cfcfd4] hover:border-[#715a3e]'}`}>
                   {task.completed && (
                     <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                   )}
                 </button>
                 <div className="flex-1 min-w-0">
-                  <p className={`text-sm ${task.completed ? 'line-through text-[#8a8c94]' : 'text-[#1a1c1e]'}`}>{task.title}</p>
+                  <p className={`text-sm ${task.completed ? 'line-through text-[#6b6e75]' : 'text-[#1a1c1e]'}`}>{task.title}</p>
                   {(task.due_date || task.cost != null) && (
-                    <div className="flex items-center gap-3 mt-0.5 text-xs text-[#8a8c94]">
+                    <div className="flex items-center gap-3 mt-0.5 text-xs text-[#6b6e75]">
                       {task.due_date && (
                         <span className="inline-flex items-center gap-1">
                           <CalendarDays className="w-3 h-3" />
@@ -140,7 +140,7 @@ export function TaskChecklist({ projectId, tasks, projectStatus }: Props) {
                   )}
                 </div>
                 <button onClick={() => handleDelete(task.id)} disabled={isPending}
-                  className="text-xs text-red-400 hover:text-red-600 shrink-0 disabled:opacity-50">Delete</button>
+                  className="tap text-xs text-red-600 hover:text-red-700 shrink-0 disabled:opacity-50">Delete</button>
               </li>
             ))}
           </ul>

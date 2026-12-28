@@ -70,11 +70,11 @@ export default async function ProposalSharePage({ params }: { params: Promise<{ 
 
       <main className="max-w-3xl mx-auto px-4 py-8 space-y-6">
         <div>
-          <p className="text-xs text-[#8a8c94] data-mono">{p.proposal_number} · Version {latest.version} · {longDate(latest.sent_at)}</p>
+          <p className="text-xs text-[#6b6e75] data-mono">{p.proposal_number} · Version {latest.version} · {longDate(latest.sent_at)}</p>
           <h1 className="text-2xl font-bold text-[#1a1c1e] mt-1 break-words">{snap.title}</h1>
           <p className="text-[#5a5c62] text-sm mt-1">Prepared for {snap.recipient_name}</p>
           {(snap.job_type || snap.location_address) && (
-            <p className="text-[#8a8c94] text-sm mt-0.5">{[snap.job_type, snap.location_address].filter(Boolean).join(' · ')}</p>
+            <p className="text-[#6b6e75] text-sm mt-0.5">{[snap.job_type, snap.location_address].filter(Boolean).join(' · ')}</p>
           )}
         </div>
 
@@ -132,7 +132,7 @@ export default async function ProposalSharePage({ params }: { params: Promise<{ 
                     <div key={i} className="flex items-start justify-between gap-3 py-2">
                       <div className="min-w-0">
                         <p className="text-sm text-[#1a1c1e] break-words">{item.description}</p>
-                        <p className="text-xs text-[#8a8c94] data-mono">{item.quantity} × {fmt(item.unit_price)}</p>
+                        <p className="text-xs text-[#6b6e75] data-mono">{item.quantity} × {fmt(item.unit_price)}</p>
                       </div>
                       <span className="text-sm text-[#1a1c1e] data-mono shrink-0">{fmt(item.amount)}</span>
                     </div>
@@ -174,9 +174,9 @@ export default async function ProposalSharePage({ params }: { params: Promise<{ 
                 <div className="px-5 py-4 border-b border-gray-100"><h3 className="label-caps truncate">{d.name}</h3></div>
                 <div className="p-4 sm:p-6 space-y-3">
                   {d.pages.length === 0
-                    ? <p className="text-sm text-[#8a8c94]">Preview is being prepared.</p>
+                    ? <p className="text-sm text-[#6b6e75]">Preview is being prepared.</p>
                     : <DrawingViewer name={d.name} pages={d.pages} />}
-                  <p className="text-xs text-[#8a8c94] text-center">Preview for review only.</p>
+                  <p className="text-xs text-[#6b6e75] text-center">Preview for review only.</p>
                 </div>
               </div>
             ))}
@@ -193,7 +193,7 @@ export default async function ProposalSharePage({ params }: { params: Promise<{ 
         )}
       </main>
 
-      <footer className="max-w-3xl mx-auto px-4 py-8 text-center text-xs text-[#8a8c94]">
+      <footer className="max-w-3xl mx-auto px-4 py-8 text-center text-xs text-[#6b6e75]">
         A secure proposal link from {businessName}{contact ? ` · ${contact}` : ''}
       </footer>
     </div>

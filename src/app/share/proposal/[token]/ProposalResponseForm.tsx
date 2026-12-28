@@ -84,7 +84,7 @@ export function ProposalResponseForm({ token, version, total }: { token: string;
           <button onClick={submit} disabled={isPending} className="btn-primary px-5 py-2.5 text-sm rounded-lg disabled:opacity-50">
             {isPending ? 'Sending…' : mode === 'accept' ? 'Confirm acceptance' : 'Send note'}
           </button>
-          <button onClick={() => { setMode('idle'); setError(null) }} disabled={isPending} className="text-sm text-[#8a8c94] hover:text-[#5a5c62]">
+          <button onClick={() => { setMode('idle'); setError(null) }} disabled={isPending} className="text-sm text-[#6b6e75] hover:text-[#5a5c62]">
             Back
           </button>
         </div>

@@ -7,7 +7,11 @@ import { InvoiceList } from './InvoiceList'
 
 const PAGE_SIZE = 25
 
-/** effectiveInvoiceStatus() as a filter, so each status finds the rows showing that chip. */
+/**
+ * effectiveInvoiceStatus() as a filter, so each status finds the rows showing
+ * that chip. Overdue also finds part-paid invoices past their due date, to match
+ * the count on the dashboard alert that links here.
+ */
 function statusFilter(status: InvoiceStatus): SQL {
   const stored = eq(invoicesTable.status, status)
   const lapsed = and(
@@ -15,7 +19,7 @@ function statusFilter(status: InvoiceStatus): SQL {
     lt(invoicesTable.due_date, todayInBusinessTz()),
     gt(invoicesTable.total, invoicesTable.amount_paid),
   )!
-  if (status === 'overdue') return or(stored, and(inArray(invoicesTable.status, ['draft', 'sent']), lapsed))!
+  if (status === 'overdue') return or(stored, lapsed)!
   if (status === 'draft' || status === 'sent') return and(stored, not(lapsed))!
   return stored
 }

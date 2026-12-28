@@ -50,12 +50,12 @@ export function BudgetTracker({ budget, tasks }: Props) {
               <div className={`h-full rounded-full transition-all ${barColor}`} style={{ width: `${Math.max(pct, spent > 0 ? 4 : 0)}%` }} />
             </div>
             {over && <p className="text-xs text-red-600 mt-2">You&apos;re over budget.</p>}
-            {near && <p className="text-xs text-amber-600 mt-2">Approaching your budget.</p>}
+            {near && <p className="text-xs text-amber-700 mt-2">Approaching your budget.</p>}
           </div>
         )}
 
         {!hasBudget && (
-          <p className="text-xs text-[#8a8c94]">Set a budget when you edit this project to track spending against your checklist costs.</p>
+          <p className="text-xs text-[#6b6e75]">Set a budget when you edit this project to track spending against your checklist costs.</p>
         )}
       </div>
     </div>

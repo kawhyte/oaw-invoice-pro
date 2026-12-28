@@ -65,7 +65,7 @@ export default async function ProposalDetailPage({ params }: { params: Promise<{
   return (
     <div className="space-y-6 max-w-4xl">
       <div className="space-y-3">
-        <Link href="/proposals" className="text-sm text-[#8a8c94] hover:text-[#5a5c62]">← Proposals</Link>
+        <Link href="/proposals" className="tap text-sm text-[#6b6e75] hover:text-[#5a5c62]">← Proposals</Link>
         <div className="flex items-center gap-2 flex-wrap">
           <h1 className="font-serif text-2xl font-bold text-[#1a1c1e]">{p.proposal_number}</h1>
           <StatusChip status={status} />
@@ -80,10 +80,10 @@ export default async function ProposalDetailPage({ params }: { params: Promise<{
             For{' '}
             {p.client_id
               ? <Link href={`/clients/${p.client_id}`} className="text-[#715a3e] hover:underline">{p.recipient_name}</Link>
-              : <>{p.recipient_name} <span className="text-[#8a8c94]">(prospect)</span></>}
+              : <>{p.recipient_name} <span className="text-[#6b6e75]">(prospect)</span></>}
             {p.recipient_phone ? ` · ${p.recipient_phone}` : ''}
           </p>
-          <p className={`text-sm mt-0.5 ${editable && daysLeft <= 7 ? 'text-amber-700' : 'text-[#8a8c94]'}`}>
+          <p className={`text-sm mt-0.5 ${editable && daysLeft <= 7 ? 'text-amber-700' : 'text-[#6b6e75]'}`}>
             {status === 'expired' ? `Expired ${longDate(p.valid_until)}` : `Valid until ${longDate(p.valid_until)}`}
             {editable && status !== 'expired' ? ` · ${daysLeft === 0 ? 'last day' : `${daysLeft} day${daysLeft === 1 ? '' : 's'} left`}` : ''}
           </p>
@@ -124,7 +124,7 @@ export default async function ProposalDetailPage({ params }: { params: Promise<{
             {' · '}
             {project ? <Link href={`/projects/${project.id}`} className="text-[#715a3e] underline">{project.title}</Link> : 'Project deleted'}
           </p>
-          <p className="text-xs text-[#8a8c94]">
+          <p className="text-xs text-[#6b6e75]">
             {invoice
               ? 'Need to change it? “Undo conversion” puts it back to Accepted and removes the draft invoice.'
               : 'Its invoice is gone — you can undo the conversion to reuse this proposal, or delete it.'}
@@ -139,7 +139,7 @@ export default async function ProposalDetailPage({ params }: { params: Promise<{
               <h2 className="label-caps mb-2">Scope of work</h2>
               <p className="text-sm text-[#5a5c62] whitespace-pre-wrap break-words">{shown.scope}</p>
               {(shown.job_type || shown.location_address) && (
-                <p className="text-xs text-[#8a8c94] mt-3">{[shown.job_type, shown.location_address].filter(Boolean).join(' · ')}</p>
+                <p className="text-xs text-[#6b6e75] mt-3">{[shown.job_type, shown.location_address].filter(Boolean).join(' · ')}</p>
               )}
             </div>
           )}
@@ -155,7 +155,7 @@ export default async function ProposalDetailPage({ params }: { params: Promise<{
                       <div key={i} className="flex items-start justify-between gap-3 py-2">
                         <div className="min-w-0">
                           <p className="text-sm text-[#1a1c1e] break-words">{item.description}</p>
-                          <p className="text-xs text-[#8a8c94] data-mono">{item.quantity} × {fmt(item.unit_price)}</p>
+                          <p className="text-xs text-[#6b6e75] data-mono">{item.quantity} × {fmt(item.unit_price)}</p>
                         </div>
                         <span className="text-sm data-mono text-[#1a1c1e] shrink-0">{fmt(item.amount)}</span>
                       </div>
@@ -179,7 +179,7 @@ export default async function ProposalDetailPage({ params }: { params: Promise<{
               <div className="px-4 sm:px-6 py-4 border-b border-gray-100 flex items-start justify-between gap-3 flex-wrap">
                 <div>
                   <h2 className="text-sm font-semibold text-gray-900">Drawings</h2>
-                  <p className="text-xs text-[#8a8c94] mt-1">The client sees watermarked previews only. On conversion they move to the project and unlock when the invoice is paid.</p>
+                  <p className="text-xs text-[#6b6e75] mt-1">The client sees watermarked previews only. On conversion they move to the project and unlock when the invoice is paid.</p>
                 </div>
                 {editable && <ProposalDrawingUpload proposalId={p.id} watermarkText={watermarkText} />}
               </div>

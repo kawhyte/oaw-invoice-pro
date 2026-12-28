@@ -34,12 +34,12 @@ export function WorkloadCard({ load, max, compact = false }: Props) {
       <div className="bg-white rounded-xl border border-[#e0e0e3] shadow-card p-4 sm:p-5">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-[#1a1c1e]">Workload</h2>
-          <span className="text-xs text-[#8a8c94] data-mono">{fmt(load)} / {fmt(max)} pts</span>
+          <span className="text-xs text-[#6b6e75] data-mono">{fmt(load)} / {fmt(max)} pts</span>
         </div>
         <div className="mt-3">{bar}</div>
-        {idle && <p className="mt-2 text-xs text-[#8a8c94]">No active work.</p>}
+        {idle && <p className="mt-2 text-xs text-[#6b6e75]">No active work.</p>}
         {!idle && zone === 'over' && <p className="mt-2 text-xs text-red-600">Over capacity.</p>}
-        {!idle && zone === 'near' && <p className="mt-2 text-xs text-amber-600">Approaching full capacity.</p>}
+        {!idle && zone === 'near' && <p className="mt-2 text-xs text-amber-700">Approaching full capacity.</p>}
       </div>
     )
   }
@@ -48,11 +48,11 @@ export function WorkloadCard({ load, max, compact = false }: Props) {
     <div className="bg-white rounded-xl border border-[#e0e0e3] shadow-card">
       <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
         <h2 className="text-sm font-semibold text-[#1a1c1e]">Workload</h2>
-        <span className="text-xs text-[#8a8c94] data-mono">{fmt(load)} / {fmt(max)} pts</span>
+        <span className="text-xs text-[#6b6e75] data-mono">{fmt(load)} / {fmt(max)} pts</span>
       </div>
       <div className="p-6 space-y-3">
         {idle ? (
-          <p className="text-sm text-[#8a8c94]">No active work right now.</p>
+          <p className="text-sm text-[#6b6e75]">No active work right now.</p>
         ) : (
           <>
             {bar}
@@ -60,10 +60,10 @@ export function WorkloadCard({ load, max, compact = false }: Props) {
               <p className="text-xs text-red-600">Over capacity — consider delaying new work.</p>
             )}
             {zone === 'near' && (
-              <p className="text-xs text-amber-600">Approaching full capacity.</p>
+              <p className="text-xs text-amber-700">Approaching full capacity.</p>
             )}
             {zone === 'ok' && (
-              <p className="text-xs text-[#8a8c94]"> You are {Math.round(pct)}% booked — you have room to take on more work.</p>
+              <p className="text-xs text-[#6b6e75]"> You are {Math.round(pct)}% booked — you have room to take on more work.</p>
             )}
           </>
         )}

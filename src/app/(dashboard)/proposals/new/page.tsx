@@ -12,7 +12,7 @@ export default async function NewProposalPage() {
     <div>
       <div className="mb-6">
         <h1 className="font-serif text-2xl font-bold text-[#1a1c1e]">New Proposal</h1>
-        <p className="text-sm text-[#8a8c94] mt-0.5">Only you see it until you tap Send.</p>
+        <p className="text-sm text-[#6b6e75] mt-0.5">Only you see it until you tap Send.</p>
       </div>
       <ProposalForm clients={clientRows} />
     </div>

@@ -28,6 +28,17 @@ export function daysBetween(a: string, b: string): number {
   return Math.round((t(b) - t(a)) / 864e5)
 }
 
+/**
+ * "December 28, 2026" (or "Dec 28, 2026") as the calendar date in Jamaica, for a
+ * timestamp or a date-only string. Without this the server's UTC clock dates
+ * anything created after 7:00 PM as the next day.
+ */
+export function formatBusinessDate(d: string, month: 'long' | 'short' = 'long'): string {
+  // Date-only strings are read at noon UTC so no timezone shifts the day.
+  const at = /^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T12:00:00Z` : d
+  return new Date(at).toLocaleDateString('en-US', { month, day: 'numeric', year: 'numeric', timeZone: BUSINESS_TIMEZONE })
+}
+
 /** True for a well-formed YYYY-MM-DD calendar date. */
 export function isDateString(s: unknown): s is string {
   if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false
