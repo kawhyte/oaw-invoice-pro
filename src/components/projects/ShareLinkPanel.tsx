@@ -50,7 +50,7 @@ export function ShareLinkPanel({ projectId, shareToken, showFinancials, fileCoun
   }
 
   return (
-    <div className="bg-white rounded-xl border border-[#e0e0e3] shadow-card">
+    <div id="client-link" className="scroll-mt-20 bg-white rounded-xl border border-[#e0e0e3] shadow-card">
       <div className="px-6 py-4 border-b border-gray-100">
         <h2 className="text-sm font-semibold text-gray-900">Client Share Link</h2>
       </div>
@@ -64,7 +64,7 @@ export function ShareLinkPanel({ projectId, shareToken, showFinancials, fileCoun
             </div>
             {fileCount > 0
               ? <span className="text-sm text-gray-600">{fileCount} visible file{fileCount !== 1 ? 's' : ''}</span>
-              : <span className="text-sm text-gray-400">None shared</span>}
+              : <span className="text-sm text-gray-500">None shared</span>}
           </div>
           <div className="flex items-start justify-between px-3 py-2">
             <div className="flex items-center gap-2">
@@ -74,8 +74,8 @@ export function ShareLinkPanel({ projectId, shareToken, showFinancials, fileCoun
               <span className="text-sm text-gray-700">Drawings</span>
             </div>
             {deliverableCount > 0
-              ? <span className="text-sm text-gray-600 text-right">{deliverableCount} drawing{deliverableCount !== 1 ? 's' : ''}<br /><span className="text-xs text-gray-400">Watermarked; final unlocks on payment</span></span>
-              : <span className="text-sm text-gray-400">None added</span>}
+              ? <span className="text-sm text-gray-600 text-right">{deliverableCount} drawing{deliverableCount !== 1 ? 's' : ''}<br /><span className="text-xs text-gray-500">Watermarked; final unlocks on payment</span></span>
+              : <span className="text-sm text-gray-500">None added</span>}
           </div>
           <div className="flex items-center justify-between px-3 py-2">
             <div className="flex items-center gap-2">
@@ -84,7 +84,7 @@ export function ShareLinkPanel({ projectId, shareToken, showFinancials, fileCoun
             </div>
             {noteCount > 0
               ? <span className="text-sm text-gray-600">{noteCount} update{noteCount !== 1 ? 's' : ''}</span>
-              : <span className="text-sm text-gray-400">No updates yet</span>}
+              : <span className="text-sm text-gray-500">No updates yet</span>}
           </div>
           <div className="flex items-start justify-between px-3 py-2">
             <div className="flex items-center gap-2">
@@ -95,7 +95,7 @@ export function ShareLinkPanel({ projectId, shareToken, showFinancials, fileCoun
             </div>
             {showFinancials
               ? <span className="text-sm text-gray-600 text-right">{invoiceCount} invoice{invoiceCount !== 1 ? 's' : ''}{draftCount > 0 && <><br /><span className="text-xs text-gray-500">{draftCount} draft{draftCount !== 1 ? 's' : ''} hidden until sent</span></>}</span>
-              : <span className="text-sm text-gray-400">Off — toggle below to enable</span>}
+              : <span className="text-sm text-gray-500">Off — toggle below to enable</span>}
           </div>
         </div>
         <div className="flex flex-col sm:flex-row sm:items-center gap-2">
@@ -118,13 +118,13 @@ export function ShareLinkPanel({ projectId, shareToken, showFinancials, fileCoun
         </div>
         <div className="flex items-center justify-between">
           <button onClick={handleRotate} disabled={isPending}
-            className="text-sm text-red-500 hover:text-red-700 disabled:opacity-50">
+            className="tap text-sm text-red-600 hover:text-red-700 disabled:opacity-50">
             {isPending ? 'Updating...' : 'Rotate link'}
           </button>
           <label className="flex items-center gap-2 cursor-pointer select-none">
             <span className="text-sm text-gray-600">Show financials to client</span>
             <button type="button" role="switch" aria-checked={showFinancials} onClick={handleToggle} disabled={isPending}
-              className={`relative w-9 h-5 rounded-full transition-colors disabled:opacity-50 ${showFinancials ? 'bg-[#715a3e]' : 'bg-gray-300'}`}>
+              className={`tap w-9 h-5 rounded-full transition-colors disabled:opacity-50 ${showFinancials ? 'bg-[#715a3e]' : 'bg-gray-300'}`}>
               <span className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${showFinancials ? 'translate-x-4' : ''}`} />
             </button>
           </label>

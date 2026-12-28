@@ -178,7 +178,7 @@ export function ProposalActions(p: Props) {
           <button onClick={handleUndoConversion} disabled={isPending} className={BTN}>Undo conversion</button>
         )}
         {(p.status !== 'converted' || !p.invoiceNumber) && (
-          <button onClick={handleDelete} disabled={isPending} className="px-3 py-1.5 text-sm text-red-500 hover:text-red-700 disabled:opacity-50">Delete</button>
+          <button onClick={handleDelete} disabled={isPending} className="px-3 py-1.5 text-sm text-red-600 hover:text-red-700 disabled:opacity-50">Delete</button>
         )}
       </div>
 
@@ -192,7 +192,7 @@ export function ProposalActions(p: Props) {
                 <h3 className="font-semibold text-[#1a1c1e]">Share {p.number}</h3>
                 <p className="text-xs text-[#5a5c62] mt-0.5">Your client sees the latest sent version and can accept or ask for changes.</p>
               </div>
-              <button onClick={() => setShareOpen(false)} aria-label="Close" className="text-[#8a8c94] hover:text-[#1a1c1e] shrink-0"><X size={20} /></button>
+              <button onClick={() => setShareOpen(false)} aria-label="Close" className="text-[#6b6e75] hover:text-[#1a1c1e] shrink-0"><X size={20} /></button>
             </div>
             <div className="grid grid-cols-1 gap-2">
               <a href={whatsAppUrl(message, p.recipientPhone)} target="_blank" rel="noopener noreferrer"

@@ -131,17 +131,17 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
           </div>
           <div className="p-6">
             {filesWithUrls.length === 0 ? (
-              <p className="text-sm text-[#8a8c94]">No documents uploaded yet.</p>
+              <p className="text-sm text-[#6b6e75]">No documents uploaded yet.</p>
             ) : (
               <div className="space-y-2">
                 {filesWithUrls.map(file => (
                   <div key={file.id} className="flex items-center justify-between py-2 border-b border-gray-50 last:border-0">
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="text-red-500 shrink-0">📄</span>
+                      <span className="text-red-600 shrink-0">📄</span>
                       <span className="text-sm text-[#5a5c62] truncate">{file.name}</span>
                     </div>
                     <a href={file.signedUrl} target="_blank" rel="noopener noreferrer"
-                      className="text-sm text-[#715a3e] hover:text-[#8b7355] shrink-0 ml-4 font-medium">
+                      className="tap text-sm text-[#715a3e] hover:text-[#8b7355] shrink-0 ml-4 font-medium">
                       Download
                     </a>
                   </div>
@@ -168,7 +168,7 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
                       <p className="text-xs text-[#5a5c62] mt-1">Contact {businessName} to view it again.</p>
                     </div>
                   ) : d.pages.length === 0 ? (
-                    <p className="text-sm text-[#8a8c94]">Preview is being prepared.</p>
+                    <p className="text-sm text-[#6b6e75]">Preview is being prepared.</p>
                   ) : (
                     <DrawingViewer name={d.name} pages={d.pages} />
                   )}
@@ -205,7 +205,7 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
               {(notes as ProjectNote[]).map(note => (
                 <div key={note.id} className="border-l-2 border-[#715a3e]/30 pl-4">
                   <p className="text-sm text-[#5a5c62] whitespace-pre-wrap">{note.content}</p>
-                  <p className="text-xs text-[#8a8c94] mt-1">
+                  <p className="text-xs text-[#6b6e75] mt-1">
                     {formatBusinessDate(note.created_at)}
                   </p>
                 </div>
@@ -267,7 +267,7 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
         )}
       </main>
 
-      <footer className="max-w-3xl mx-auto px-4 py-8 text-center text-xs text-[#8a8c94]">
+      <footer className="max-w-3xl mx-auto px-4 py-8 text-center text-xs text-[#6b6e75]">
         This is a secure project link shared by OW Studio
       </footer>
     </div>

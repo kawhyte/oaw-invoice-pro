@@ -19,7 +19,7 @@ export function ProposalDrawingList({ proposalId, drawings, editable }: { propos
     })
   }
 
-  if (drawings.length === 0) return <p className="text-sm text-gray-400">No drawings attached.</p>
+  if (drawings.length === 0) return <p className="text-sm text-gray-500">No drawings attached.</p>
   return (
     <div className="divide-y divide-gray-100">
       {drawings.map(d => (
@@ -27,10 +27,10 @@ export function ProposalDrawingList({ proposalId, drawings, editable }: { propos
           <div className="flex items-center gap-2 min-w-0">
             <FileText size={16} className="text-[#715a3e] shrink-0" />
             <span className="text-sm text-[#1a1c1e] truncate">{d.name}</span>
-            {d.page_count != null && <span className="text-xs text-[#8a8c94] shrink-0">{d.page_count} pg</span>}
+            {d.page_count != null && <span className="text-xs text-[#6b6e75] shrink-0">{d.page_count} pg</span>}
           </div>
           {editable && (
-            <button onClick={() => handleDelete(d)} disabled={isPending} className="text-xs text-red-500 hover:text-red-700 disabled:opacity-50 shrink-0">
+            <button onClick={() => handleDelete(d)} disabled={isPending} className="tap text-xs text-red-600 hover:text-red-700 disabled:opacity-50 shrink-0">
               Delete
             </button>
           )}

@@ -66,7 +66,7 @@ export function ProposalList({ proposals, totalCount, page, pageSize, initialQue
           </Link>
         </div>
         {proposals.length === 0 ? (
-          <div className="px-6 py-12 text-center text-gray-400 text-sm">
+          <div className="px-6 py-12 text-center text-gray-500 text-sm">
             {initialQuery || status !== 'all' ? 'No proposals match your search.' : 'No proposals yet. Create one when a prospect asks for a quote.'}
           </div>
         ) : (
@@ -88,7 +88,7 @@ export function ProposalList({ proposals, totalCount, page, pageSize, initialQue
                   <p className="text-sm font-medium text-[#1a1c1e] truncate">{p.title}</p>
                   <p className="text-sm text-[#5a5c62] truncate">{p.recipient_name}</p>
                   <div className="flex justify-between items-end gap-3 mt-3">
-                    <span className={`text-xs ${open && days <= 7 ? 'text-amber-700 font-medium' : 'text-[#8a8c94]'}`}>
+                    <span className={`text-xs ${open && days <= 7 ? 'text-amber-700 font-medium' : 'text-[#6b6e75]'}`}>
                       {eff === 'expired' ? `Expired ${-days} day${days === -1 ? '' : 's'} ago`
                         : open ? (days === 0 ? 'Expires today' : `Valid ${days} more day${days === 1 ? '' : 's'}`) : ''}
                     </span>

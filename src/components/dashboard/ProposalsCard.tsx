@@ -36,7 +36,7 @@ export function ProposalsCard({ proposals, today }: { proposals: ProposalAlertRo
                 <p className="text-sm font-medium text-[#1a1c1e] truncate">
                   <span className="font-mono">{p.proposal_number}</span> · {p.recipient_name}
                 </p>
-                <p className={`text-xs ${p.changes_requested_at ? 'text-amber-700' : days <= 2 ? 'text-[#93000a]' : 'text-[#8a8c94]'}`}>
+                <p className={`text-xs ${p.changes_requested_at ? 'text-amber-700' : days <= 2 ? 'text-[#93000a]' : 'text-[#6b6e75]'}`}>
                   {p.changes_requested_at ? 'Asked for changes' : days === 0 ? 'Expires today' : `Expires in ${days} day${days === 1 ? '' : 's'}`}
                 </p>
               </div>

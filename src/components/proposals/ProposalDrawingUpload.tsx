@@ -91,23 +91,23 @@ export function ProposalDrawingUpload({ proposalId, watermarkText }: { proposalI
           className="inline-flex items-center gap-1 px-3 py-1.5 text-sm border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
           + Add drawing
         </label>
-        {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+        {error && <p className="text-xs text-red-600 mt-1">{error}</p>}
       </div>
     )
   }
 
   return (
     <div className="w-full rounded-lg border border-[#e0e0e3] bg-[#f8f9fa] p-3 space-y-2">
-      <p className="text-xs text-[#8a8c94] truncate">{file.name}</p>
+      <p className="text-xs text-[#6b6e75] truncate">{file.name}</p>
       <input value={name} onChange={e => setName(e.target.value)} placeholder="Drawing name" disabled={working} maxLength={200}
         className="w-full px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm bg-white focus:outline-none focus:border-[#715a3e] disabled:opacity-50" />
       <div className="flex items-center gap-2">
         <button onClick={handleUpload} disabled={working} className="btn-primary px-3 py-1.5 text-sm disabled:opacity-50">
           {working ? (progress ?? 'Working…') : 'Upload drawing'}
         </button>
-        {!working && <button onClick={reset} className="text-sm text-[#8a8c94] hover:text-[#5a5c62]">Cancel</button>}
+        {!working && <button onClick={reset} className="text-sm text-[#6b6e75] hover:text-[#5a5c62]">Cancel</button>}
       </div>
-      {error && <p className="text-xs text-red-500">{error}</p>}
+      {error && <p className="text-xs text-red-600">{error}</p>}
     </div>
   )
 }

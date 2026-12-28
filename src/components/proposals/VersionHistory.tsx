@@ -8,7 +8,7 @@ const when = (d: string) => new Date(d).toLocaleString('en-US', {
 /** Sent versions (newest first) with what changed and the client's responses to each. */
 export function VersionHistory({ versions, responses }: { versions: ProposalVersion[]; responses: ProposalResponse[] }) {
   if (versions.length === 0) {
-    return <p className="text-sm text-gray-400">Not sent yet. Tap Send to share version 1 with your client.</p>
+    return <p className="text-sm text-gray-500">Not sent yet. Tap Send to share version 1 with your client.</p>
   }
   return (
     <ol className="space-y-4">
@@ -22,7 +22,7 @@ export function VersionHistory({ versions, responses }: { versions: ProposalVers
               <p className="text-sm font-semibold text-[#1a1c1e]">Version {v.version}</p>
               <p className="text-sm data-mono text-[#1a1c1e]">{formatMoney(v.total, v.snapshot.currency)}</p>
             </div>
-            <p className="text-xs text-[#8a8c94]">Sent {when(v.sent_at)}</p>
+            <p className="text-xs text-[#6b6e75]">Sent {when(v.sent_at)}</p>
             {changes.length > 0 && (
               <ul className="mt-1.5 space-y-0.5 text-xs text-[#5a5c62] list-disc pl-4">
                 {changes.map((c, i) => <li key={i} className="break-words">{c}</li>)}

@@ -48,7 +48,7 @@ export function ClientDialog({ client, onClose }: Props) {
       <div className="bg-white rounded-xl w-full max-w-md shadow-card">
         <div className="flex items-center justify-between p-6 border-b">
           <h2 className="font-semibold text-gray-900">{client ? 'Edit Client' : 'New Client'}</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">✕</button>
+          <button onClick={onClose} className="text-gray-500 hover:text-gray-600">✕</button>
         </div>
         <form ref={formRef} onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
@@ -77,7 +77,7 @@ export function ClientDialog({ client, onClose }: Props) {
               className="w-full px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
           </div>
           <div className="border-t border-gray-100 pt-4">
-            <p className="text-xs text-gray-400 mb-3">Optional billing info</p>
+            <p className="text-xs text-gray-500 mb-3">Optional billing info</p>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-sm font-medium text-gray-800 mb-1">Currency</label>
@@ -98,7 +98,7 @@ export function ClientDialog({ client, onClose }: Props) {
           </div>
           <div className="flex items-center justify-between pt-2">
             {client ? (
-              <button type="button" onClick={handleDelete} disabled={isPending} className="text-sm text-red-500 hover:text-red-700 disabled:opacity-50">Delete</button>
+              <button type="button" onClick={handleDelete} disabled={isPending} className="text-sm text-red-600 hover:text-red-700 disabled:opacity-50">Delete</button>
             ) : <div />}
             <div className="flex gap-2">
               <button type="button" onClick={onClose} className="px-4 py-2 text-sm text-gray-600 hover:text-gray-900">Cancel</button>

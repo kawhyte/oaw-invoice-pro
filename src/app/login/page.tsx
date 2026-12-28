@@ -15,7 +15,7 @@ export default async function LoginPage({
       <div className="w-full max-w-md p-8 bg-white rounded-xl border border-[#e0e0e3] shadow-card">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-gray-900">OW Studio</h1>
-          <p className="text-[#8a8c94] mt-1 text-sm">Project & invoice management</p>
+          <p className="text-[#6b6e75] mt-1 text-sm">Project & invoice management</p>
         </div>
         {error && (
           <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">

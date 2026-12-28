@@ -82,7 +82,7 @@ export default async function NewCombinedInvoicePage({
   return (
     <div className="space-y-6">
       <div>
-        <Link href={`/clients/${clientId}`} className="text-sm text-[#8a8c94] hover:text-[#5a5c62]">← {client.name}</Link>
+        <Link href={`/clients/${clientId}`} className="tap text-sm text-[#6b6e75] hover:text-[#5a5c62]">← {client.name}</Link>
         <h1 className="font-serif text-2xl font-bold text-[#1a1c1e] mt-2">Combined Invoice</h1>
         <p className="text-sm text-[#5a5c62] mt-0.5">Bill several of {client.name}&apos;s projects on one invoice.</p>
       </div>

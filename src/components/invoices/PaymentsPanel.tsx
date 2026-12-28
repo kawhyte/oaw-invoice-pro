@@ -121,7 +121,7 @@ export function PaymentsPanel({ invoiceId, invoiceNumber, currency, total, amoun
           <h2 className="label-caps">Payments</h2>
           <p className="text-sm text-[#5a5c62] mt-1">
             <span className="data-mono text-[#2a5130]">{fmt(amountPaid)}</span> paid of <span className="data-mono">{fmt(total)}</span>
-            {owing > 0 && <> · <span className="data-mono font-semibold text-amber-600">{fmt(owing)}</span> owing</>}
+            {owing > 0 && <> · <span className="data-mono font-semibold text-amber-700">{fmt(owing)}</span> owing</>}
           </p>
         </div>
         {owing > 0 && !formOpen && (
@@ -151,7 +151,7 @@ export function PaymentsPanel({ invoiceId, invoiceNumber, currency, total, amoun
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#5a5c62] mb-1">Note <span className="text-[#8a8c94] font-normal">(optional, shows on receipt)</span></label>
+            <label className="block text-sm font-medium text-[#5a5c62] mb-1">Note <span className="text-[#6b6e75] font-normal">(optional, shows on receipt)</span></label>
             <input value={note} maxLength={300} onChange={e => setNote(e.target.value)} placeholder="e.g. Deposit, NCB transfer ref 1234" className={INPUT} />
           </div>
           <div className="sm:col-span-2 flex items-center justify-end gap-2">
@@ -166,7 +166,7 @@ export function PaymentsPanel({ invoiceId, invoiceNumber, currency, total, amoun
       )}
 
       {payments.length === 0 ? (
-        <p className="px-6 py-6 text-sm text-[#8a8c94]">No payments yet. Record one when the client pays — each payment gets its own receipt.</p>
+        <p className="px-6 py-6 text-sm text-[#6b6e75]">No payments yet. Record one when the client pays — each payment gets its own receipt.</p>
       ) : (
         <ul className="divide-y divide-gray-100">
           {payments.map(p => {
@@ -178,7 +178,7 @@ export function PaymentsPanel({ invoiceId, invoiceNumber, currency, total, amoun
                     <span className="data-mono font-medium">{fmt(p.amount)}</span>
                     <span className="text-[#5a5c62]"> · {fmtDay(p.paid_on)}{p.method ? ` · ${PAYMENT_METHOD_LABELS[p.method]}` : ''}</span>
                   </p>
-                  <p className="text-xs text-[#8a8c94] mt-0.5 break-words">
+                  <p className="text-xs text-[#6b6e75] mt-0.5 break-words">
                     {p.receipt_number ? <span className="data-mono">{p.receipt_number}</span> : 'Earlier payments (recorded before receipts)'}
                     {p.receipt_number && p.note ? ` · ${p.note}` : ''}
                   </p>
@@ -197,7 +197,7 @@ export function PaymentsPanel({ invoiceId, invoiceNumber, currency, total, amoun
                     </>
                   )}
                   <button type="button" onClick={() => remove(p)} disabled={deletingId === p.id} aria-label="Delete payment"
-                    className="p-1.5 text-[#8a8c94] hover:text-red-600 rounded-lg hover:bg-red-50 disabled:opacity-50">
+                    className="p-1.5 text-[#6b6e75] hover:text-red-600 rounded-lg hover:bg-red-50 disabled:opacity-50">
                     <Trash2 size={14} />
                   </button>
                 </div>

@@ -80,7 +80,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
       {/* Header */}
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <Link href="/invoices" className="text-sm text-[#8a8c94] hover:text-[#5a5c62]">← Invoices</Link>
+          <Link href="/invoices" className="tap text-sm text-[#6b6e75] hover:text-[#5a5c62]">← Invoices</Link>
           <div className="flex items-center gap-2 mt-2">
             <h1 className="font-serif text-2xl font-bold text-[#1a1c1e]">{invoice.invoice_number}</h1>
             <StatusChip status={effectiveInvoiceStatus(invoice)} />
@@ -114,7 +114,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
             )}
           </p>
           {(fromProposal || invoice.agreed_amount != null || invoice.work_started_at) && (
-            <p className="text-xs text-[#8a8c94] mt-1">
+            <p className="text-xs text-[#6b6e75] mt-1">
               {fromProposal && (
                 <>From proposal <Link href={`/proposals/${fromProposal.id}`} className="text-[#715a3e] hover:underline">{fromProposal.proposal_number}</Link></>
               )}
@@ -181,7 +181,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
                       <tr key={item.id}>
                         <td className="px-4 sm:px-6 py-3 text-sm text-[#1a1c1e] break-words">
                           {item.description}
-                          <div className="sm:hidden text-xs text-[#8a8c94] data-mono mt-0.5">{item.quantity} × {fmt(item.unit_price)}</div>
+                          <div className="sm:hidden text-xs text-[#6b6e75] data-mono mt-0.5">{item.quantity} × {fmt(item.unit_price)}</div>
                         </td>
                         <td className="hidden sm:table-cell px-6 py-3 text-sm text-[#5a5c62] text-center data-mono">{item.quantity}</td>
                         <td className="hidden sm:table-cell px-6 py-3 text-sm text-[#5a5c62] text-right data-mono">{fmt(item.unit_price)}</td>
@@ -189,7 +189,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
                       </tr>
                     ))}
                     <tr>
-                      <td colSpan={3} className="px-4 sm:px-6 py-2 text-xs text-[#8a8c94] text-right">{sec.title} subtotal</td>
+                      <td colSpan={3} className="px-4 sm:px-6 py-2 text-xs text-[#6b6e75] text-right">{sec.title} subtotal</td>
                       <td className="px-4 sm:px-6 py-2 text-sm font-semibold text-[#1a1c1e] text-right data-mono whitespace-nowrap">{fmt(sec.subtotal)}</td>
                     </tr>
                   </Fragment>
@@ -198,7 +198,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
                   <tr key={item.id}>
                     <td className="px-4 sm:px-6 py-3 text-sm text-[#1a1c1e] break-words">
                       {item.description}
-                      <div className="sm:hidden text-xs text-[#8a8c94] data-mono mt-0.5">{item.quantity} × {fmt(item.unit_price)}</div>
+                      <div className="sm:hidden text-xs text-[#6b6e75] data-mono mt-0.5">{item.quantity} × {fmt(item.unit_price)}</div>
                     </td>
                     <td className="hidden sm:table-cell px-6 py-3 text-sm text-[#5a5c62] text-center data-mono">{item.quantity}</td>
                     <td className="hidden sm:table-cell px-6 py-3 text-sm text-[#5a5c62] text-right data-mono">{fmt(item.unit_price)}</td>
@@ -229,7 +229,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
               )}
               <div className="flex justify-between font-bold text-[#1a1c1e] text-base pt-2 border-t border-[#e0e0e3]"><span>Total</span><span className="data-mono">{fmt(invoice.total)}</span></div>
               <div className="flex justify-between text-[#2a5130]"><span>Paid</span><span className="data-mono">{fmt(invoice.amount_paid)}</span></div>
-              <div className="flex justify-between font-semibold text-amber-600"><span>Owing</span><span className="data-mono">{fmt(owing)}</span></div>
+              <div className="flex justify-between font-semibold text-amber-700"><span>Owing</span><span className="data-mono">{fmt(owing)}</span></div>
             </div>
           </div>
         </div>

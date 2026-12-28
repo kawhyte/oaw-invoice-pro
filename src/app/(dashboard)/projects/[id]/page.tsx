@@ -129,7 +129,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
         <div>
-          <Link href="/projects" className="text-sm text-[#8a8c94] hover:text-[#5a5c62]">← Projects</Link>
+          <Link href="/projects" className="tap text-sm text-[#6b6e75] hover:text-[#5a5c62]">← Projects</Link>
           <div className="flex items-center gap-2 mt-2">
             <h1 className="font-serif text-2xl font-bold text-[#1a1c1e]">{project.title}</h1>
             <StatusChip status={project.status} />
@@ -168,7 +168,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               {!project.is_personal && <VisibilityBadge variant="shared" />}
             </div>
             {!project.is_personal && (
-              <p className="text-xs text-[#8a8c94] mt-1">e.g. signed contract, permit, site survey, or the invoice PDF. Shared on the client link below — PDF only; use the switch on a file to keep one private.</p>
+              <p className="text-xs text-[#6b6e75] mt-1">e.g. signed contract, permit, site survey, or the invoice PDF. Shared on the client link below — PDF only; use the switch on a file to keep one private.</p>
             )}
           </div>
           <FileUpload projectId={id} userId={user.id} />
@@ -186,7 +186,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               <h2 className="label-caps">Drawings</h2>
               <VisibilityBadge variant="gated" />
             </div>
-            <p className="text-xs text-[#8a8c94] mt-1">Clients review a watermarked copy. You choose how much they see and for how long. The print-ready file unlocks when the linked invoice is paid (or you release it). Accepts PDF files only.</p>
+            <p className="text-xs text-[#6b6e75] mt-1">Clients review a watermarked copy. You choose how much they see and for how long. The print-ready file unlocks when the linked invoice is paid (or you release it). Accepts PDF files only.</p>
           </div>
           <DeliverableUpload projectId={id} userId={user.id} invoices={deliverableInvoiceOptions} watermarkText={watermarkText} />
         </div>
@@ -204,18 +204,18 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               <h2 className="label-caps">Invoices</h2>
               <VisibilityBadge variant="private" />
             </div>
-            <p className="text-xs text-[#8a8c94] mt-1">Just for you. Share a payment summary with the toggle in Client Share Link; saved invoice PDFs appear under Documents.</p>
+            <p className="text-xs text-[#6b6e75] mt-1">Just for you. Share a payment summary with the toggle in Client Share Link; saved invoice PDFs appear under Documents.</p>
           </div>
           <Link
             href={`/invoices/new?projectId=${id}`}
-            className="text-sm font-medium text-[#715a3e] hover:text-[#8b7355] transition-colors shrink-0"
+            className="tap text-sm font-medium text-[#715a3e] hover:text-[#8b7355] transition-colors shrink-0"
           >
             + New Invoice
           </Link>
         </div>
         <div className="p-6">
           {allInvoices.length === 0 ? (
-            <p className="text-sm text-[#8a8c94]">No invoices yet.</p>
+            <p className="text-sm text-[#6b6e75]">No invoices yet.</p>
           ) : (
             <div className="space-y-0 divide-y divide-[#f0f0f2]">
               {allInvoices.map((inv: any) => {
@@ -245,7 +245,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                         )}
                       </div>
                       {inv.project_id === null && (
-                        <p className="text-xs text-[#8a8c94] mt-0.5 truncate">
+                        <p className="text-xs text-[#6b6e75] mt-0.5 truncate">
                           {otherProjects.length > 0 ? `With ${otherProjects.join(' + ')}` : 'Billed with other projects'}
                         </p>
                       )}

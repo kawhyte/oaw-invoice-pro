@@ -137,15 +137,19 @@ export function InvoiceActions({ invoiceId, invoiceNumber, clientName, status, s
         {canSave && (
           <button
             onClick={openPreview}
-            className="px-3 py-1.5 text-sm bg-[#715a3e] text-white rounded-lg hover:bg-[#8b7355] transition-colors"
+            className="px-3 py-1.5 text-sm font-medium text-[#715a3e] border border-[#715a3e]/40 rounded-lg hover:bg-[#f5ede4] transition-colors"
           >
             {alreadySaved ? 'Update Client Copy' : 'Save for Client'}
           </button>
         )}
-        <button onClick={() => setShowDeleteModal(true)} disabled={isPending} className="px-3 py-1.5 text-sm text-red-500 hover:text-red-700 disabled:opacity-50">
+        <button onClick={() => setShowDeleteModal(true)} disabled={isPending} className="tap ml-auto sm:ml-2 px-3 py-1.5 text-sm text-red-600 hover:text-red-700 disabled:opacity-50">
           Delete
         </button>
       </div>
+      {/* w-0 min-w-full: takes its own row without widening the button group. */}
+      <p className="w-0 min-w-full text-xs text-[#5a5c62] sm:text-right">
+        Share PDF lets you send the file by WhatsApp or email.{canSave && ' Save for Client adds it to their project link.'}
+      </p>
 
       {showDeleteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
@@ -201,7 +205,7 @@ export function InvoiceActions({ invoiceId, invoiceNumber, clientName, status, s
               <span className="text-sm font-medium text-[#1a1c1e]">Invoice Preview</span>
               <button
                 onClick={() => setPreviewOpen(false)}
-                className="text-[#8a8c94] hover:text-[#1a1c1e] transition-colors"
+                className="text-[#6b6e75] hover:text-[#1a1c1e] transition-colors"
               >
                 <X size={20} />
               </button>
@@ -258,7 +262,7 @@ export function InvoiceActions({ invoiceId, invoiceNumber, clientName, status, s
                         </span>
                       )}
                       {saveState === 'error' && (
-                        <span className="text-xs text-red-500">Couldn’t save — please try again.</span>
+                        <span className="text-xs text-red-600">Couldn’t save — please try again.</span>
                       )}
                     </div>
                     <button

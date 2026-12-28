@@ -48,7 +48,7 @@ export function FileUpload({ projectId }: Props) {
         className={`inline-flex items-center gap-1 px-3 py-1.5 text-sm border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors ${busy ? 'opacity-50 pointer-events-none' : ''}`}>
         {busy ? 'Uploading...' : '+ Upload Document'}
       </label>
-      {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+      {error && <p className="text-xs text-red-600 mt-1">{error}</p>}
     </div>
   )
 }

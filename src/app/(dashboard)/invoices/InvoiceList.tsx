@@ -77,7 +77,7 @@ export function InvoiceList({ invoices, totalCount, page, pageSize, initialQuery
           </button>
         </div>
         {invoices.length === 0 ? (
-          <div className="px-6 py-12 text-center text-gray-400 text-sm">
+          <div className="px-6 py-12 text-center text-gray-500 text-sm">
             {initialQuery || status !== 'all' ? 'No invoices match your search.' : 'No invoices yet.'}
           </div>
         ) : (
@@ -102,15 +102,15 @@ export function InvoiceList({ invoices, totalCount, page, pageSize, initialQuery
                       {invoice.projects?.job_type ? ` · ${invoice.projects.job_type}` : ''}
                     </p>
                     {invoice.project_id === null && combinedProjectNames(invoice).length > 0 && (
-                      <p className="text-xs text-[#8a8c94] mb-3">{combinedProjectNames(invoice).join(' + ')}</p>
+                      <p className="text-xs text-[#6b6e75] mb-3">{combinedProjectNames(invoice).join(' + ')}</p>
                     )}
                     <div className="flex justify-between text-sm">
                       <div>
-                        <p className="text-[10px] font-semibold tracking-widest uppercase text-[#8a8c94] mb-0.5">Total</p>
+                        <p className="text-[10px] font-semibold tracking-widest uppercase text-[#6b6e75] mb-0.5">Total</p>
                         <p className="font-mono">{invoice.currency} {Number(invoice.total).toLocaleString()}</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-[10px] font-semibold tracking-widest uppercase text-[#8a8c94] mb-0.5">Owing</p>
+                        <p className="text-[10px] font-semibold tracking-widest uppercase text-[#6b6e75] mb-0.5">Owing</p>
                         <p className="font-mono text-[#715a3e]">{invoice.currency} {Number(owing).toLocaleString()}</p>
                       </div>
                     </div>
@@ -149,14 +149,14 @@ export function InvoiceList({ invoices, totalCount, page, pageSize, initialQuery
                           </span>
                         </td>
                         <td className="px-4 py-4 text-sm text-[#5a5c62]">{clientName(inv)}</td>
-                        <td className="hidden xl:table-cell px-4 py-4 text-sm text-[#8a8c94]">
+                        <td className="hidden xl:table-cell px-4 py-4 text-sm text-[#6b6e75]">
                           {inv.project_id === null
                             ? (combinedProjectNames(inv).join(' + ') || 'Multiple projects')
                             : (inv.projects?.job_type ?? '—')}
                         </td>
-                        <td className="hidden xl:table-cell px-4 py-4 text-sm text-[#8a8c94] max-w-32 truncate">{inv.projects?.location_address ?? '—'}</td>
+                        <td className="hidden xl:table-cell px-4 py-4 text-sm text-[#6b6e75] max-w-32 truncate">{inv.projects?.location_address ?? '—'}</td>
                         <td className="px-4 py-4 text-sm font-medium text-[#1a1c1e] text-right data-mono whitespace-nowrap">{fmt(inv.total, inv.currency)}</td>
-                        <td className={`px-4 py-4 text-sm font-medium text-right data-mono whitespace-nowrap ${owing > 0 ? 'text-amber-600' : 'text-gray-400'}`}>{fmt(owing, inv.currency)}</td>
+                        <td className={`px-4 py-4 text-sm font-medium text-right data-mono whitespace-nowrap ${owing > 0 ? 'text-amber-700' : 'text-gray-500'}`}>{fmt(owing, inv.currency)}</td>
                         <td className="px-4 py-4">
                           <StatusChip status={effectiveInvoiceStatus(inv)} />
                         </td>
