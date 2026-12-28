@@ -234,12 +234,12 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-3">
-                        <span className="font-mono text-sm font-medium text-[#1a1c1e]">
+                        <span className="data-num text-sm font-medium text-[#1a1c1e]">
                           {inv.invoice_number}
                         </span>
                         <StatusChip status={effectiveInvoiceStatus(inv)} />
                         {inv.project_id === null && (
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">
+                          <span className="text-label px-2 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">
                             Combined
                           </span>
                         )}
@@ -251,9 +251,9 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                       )}
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="font-mono text-sm text-[#1a1c1e]">{fmt(inv.total)}</p>
+                      <p className="data-num text-sm text-[#1a1c1e]">{fmt(inv.total)}</p>
                       {owing > 0 && (
-                        <p className="font-mono text-xs text-[#715a3e]">{fmt(owing)} owing</p>
+                        <p className="data-num text-xs text-[#715a3e]">{fmt(owing)} owing</p>
                       )}
                     </div>
                   </Link>

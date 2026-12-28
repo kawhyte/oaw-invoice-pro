@@ -56,7 +56,7 @@ export function ShareLinkPanel({ projectId, shareToken, showFinancials, fileCoun
       </div>
       <div className="p-6 space-y-4">
         <div className="rounded-lg border border-[#e0e0e3] bg-[#f8f9fa] divide-y divide-[#e0e0e3]">
-          <p className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">What your client will see</p>
+          <p className="px-3 py-2 text-label font-semibold text-gray-500 uppercase tracking-wide">What your client will see</p>
           <div className="flex items-center justify-between px-3 py-2">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />

@@ -60,10 +60,10 @@ export function FinancialChartInner({ stats }: { stats: CurrencyStats[] }) {
           <div className="text-center">
             <p className="label-caps mb-1">Owing</p>
             {owingStats.length === 0 ? (
-              <p className="data-mono text-sm text-[#1a1c1e]">—</p>
+              <p className="data-num text-sm text-[#1a1c1e]">—</p>
             ) : (
               owingStats.map(s => (
-                <p key={s.currency} className="data-mono text-[13px] font-semibold text-[#715a3e] leading-tight">
+                <p key={s.currency} className="data-num text-[13px] font-semibold text-[#715a3e] leading-tight">
                   {s.currency} {Number(s.owing).toLocaleString()}
                 </p>
               ))
@@ -82,21 +82,21 @@ export function FinancialChartInner({ stats }: { stats: CurrencyStats[] }) {
             <div key={s.currency} className="flex flex-wrap gap-x-6 gap-y-2">
               <div>
                 <p className="label-caps">Paid</p>
-                <p className="data-mono text-sm text-[#1a1c1e]">
+                <p className="data-num text-sm text-[#1a1c1e]">
                   {s.currency} {Number(s.paid).toLocaleString()}
                   <span className="text-[#6b6e75] ml-1 text-xs">{paidPct}%</span>
                 </p>
               </div>
               <div>
                 <p className="label-caps">Owing</p>
-                <p className="data-mono text-sm text-[#715a3e]">
+                <p className="data-num text-sm text-[#715a3e]">
                   {s.currency} {Number(s.owing).toLocaleString()}
                   <span className="text-[#6b6e75] ml-1 text-xs">{owingPct}%</span>
                 </p>
               </div>
               <div>
                 <p className="label-caps">Total</p>
-                <p className="data-mono text-sm text-[#1a1c1e]">
+                <p className="data-num text-sm text-[#1a1c1e]">
                   {s.currency} {Number(total).toLocaleString()}
                 </p>
               </div>

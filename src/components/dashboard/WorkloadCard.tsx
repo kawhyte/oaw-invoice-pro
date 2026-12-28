@@ -34,7 +34,7 @@ export function WorkloadCard({ load, max, compact = false }: Props) {
       <div className="bg-white rounded-xl border border-[#e0e0e3] shadow-card p-4 sm:p-5">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-[#1a1c1e]">Workload</h2>
-          <span className="text-xs text-[#6b6e75] data-mono">{fmt(load)} / {fmt(max)} pts</span>
+          <span className="text-xs text-[#6b6e75] data-num">{fmt(load)} / {fmt(max)} pts</span>
         </div>
         <div className="mt-3">{bar}</div>
         {idle && <p className="mt-2 text-xs text-[#6b6e75]">No active work.</p>}
@@ -48,7 +48,7 @@ export function WorkloadCard({ load, max, compact = false }: Props) {
     <div className="bg-white rounded-xl border border-[#e0e0e3] shadow-card">
       <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
         <h2 className="text-sm font-semibold text-[#1a1c1e]">Workload</h2>
-        <span className="text-xs text-[#6b6e75] data-mono">{fmt(load)} / {fmt(max)} pts</span>
+        <span className="text-xs text-[#6b6e75] data-num">{fmt(load)} / {fmt(max)} pts</span>
       </div>
       <div className="p-6 space-y-3">
         {idle ? (

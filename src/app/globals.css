@@ -11,7 +11,11 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  /* Reading text is 13px at the smallest; 12px is only for badges and labels. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
 }
 
 /* App feel: pages never pan sideways. `clip` (not `hidden`) creates no scroll
@@ -36,9 +40,13 @@ body {
   color: #6b6e75;
 }
 
-.data-mono {
-  font-family: var(--font-mono);
-  font-weight: 500;
+/* Money, quantities and document numbers: equal-width digits keep columns
+   aligned. In the components layer so font-semibold / font-bold still win. */
+@layer components {
+  .data-num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
 }
 
 .card-atelier {

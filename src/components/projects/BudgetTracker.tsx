@@ -30,15 +30,15 @@ export function BudgetTracker({ budget, tasks }: Props) {
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4">
           <div className="flex items-baseline justify-between gap-3 sm:block">
             <p className="label-caps sm:mb-1">Budget</p>
-            <p className="text-lg font-semibold text-[#1a1c1e] data-mono">{hasBudget ? fmt(budget as number) : '—'}</p>
+            <p className="text-lg font-semibold text-[#1a1c1e] data-num">{hasBudget ? fmt(budget as number) : '—'}</p>
           </div>
           <div className="flex items-baseline justify-between gap-3 sm:block">
             <p className="label-caps sm:mb-1">Spent</p>
-            <p className="text-lg font-semibold text-[#1a1c1e] data-mono">{fmt(spent)}</p>
+            <p className="text-lg font-semibold text-[#1a1c1e] data-num">{fmt(spent)}</p>
           </div>
           <div className="flex items-baseline justify-between gap-3 sm:block">
             <p className="label-caps sm:mb-1">{over ? 'Over by' : 'Remaining'}</p>
-            <p className={`text-lg font-semibold data-mono ${over ? 'text-red-600' : 'text-[#2a5130]'}`}>
+            <p className={`text-lg font-semibold data-num ${over ? 'text-red-600' : 'text-[#2a5130]'}`}>
               {hasBudget ? fmt(Math.abs(remaining)) : '—'}
             </p>
           </div>

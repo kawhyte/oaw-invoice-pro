@@ -39,7 +39,7 @@ export function NavDropdown({ logoUrl, businessName, align = 'up' }: Props) {
           />
         ) : (
           <div className="h-7 w-7 rounded-md bg-[#715a3e] flex items-center justify-center shrink-0">
-            <span className="text-white text-xs font-bold leading-none">{initials}</span>
+            <span className="text-white text-label font-bold leading-none">{initials}</span>
           </div>
         )}
         <svg

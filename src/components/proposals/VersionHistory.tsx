@@ -20,7 +20,7 @@ export function VersionHistory({ versions, responses }: { versions: ProposalVers
           <li key={v.id} className="border-l-2 border-[#715a3e]/30 pl-4 min-w-0">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3">
               <p className="text-sm font-semibold text-[#1a1c1e]">Version {v.version}</p>
-              <p className="text-sm data-mono text-[#1a1c1e]">{formatMoney(v.total, v.snapshot.currency)}</p>
+              <p className="text-sm data-num text-[#1a1c1e]">{formatMoney(v.total, v.snapshot.currency)}</p>
             </div>
             <p className="text-xs text-[#6b6e75]">Sent {when(v.sent_at)}</p>
             {changes.length > 0 && (

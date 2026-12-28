@@ -198,12 +198,12 @@ export function CombinedInvoiceForm({ client, projects, bizSettings }: Props) {
                     className="w-4 h-4 accent-[#715a3e]" />
                   <span className="text-sm font-medium text-[#1a1c1e]">{p.title}</span>
                   {p.draftInvoice && (
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700">
+                    <span className="text-label px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700">
                       Draft {p.draftInvoice.invoice_number} — will be replaced
                     </span>
                   )}
                 </label>
-                {isSel && <span className="font-mono text-sm text-[#5a5c62]">{fmt(projectSubtotal(p.id))}</span>}
+                {isSel && <span className="data-num text-sm text-[#5a5c62]">{fmt(projectSubtotal(p.id))}</span>}
               </div>
 
               {p.billed.length > 0 && (
@@ -211,7 +211,7 @@ export function CombinedInvoiceForm({ client, projects, bizSettings }: Props) {
                   <span className="text-xs text-[#6b6e75]">Already billed (not included):</span>
                   {p.billed.map(b => (
                     <span key={b.invoice_number} className="inline-flex items-center gap-1">
-                      <span className="font-mono text-xs text-[#5a5c62]">{b.invoice_number}</span>
+                      <span className="data-num text-xs text-[#5a5c62]">{b.invoice_number}</span>
                       <StatusChip status={b.status} />
                     </span>
                   ))}
@@ -235,11 +235,11 @@ export function CombinedInvoiceForm({ client, projects, bizSettings }: Props) {
                           placeholder="Description of work"
                           className="col-span-5 px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
                         <input type="number" min="0.01" step="0.01" value={item.quantity} onChange={e => updateItem(p.id, item.tempId, 'quantity', e.target.value)}
-                          className="col-span-2 px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white text-center data-mono focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
+                          className="col-span-2 px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white text-center data-num focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
                         <input type="number" min="0" step="0.01" value={item.unit_price} onChange={e => updateItem(p.id, item.tempId, 'unit_price', e.target.value)}
                           placeholder="0.00"
-                          className="col-span-3 px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white data-mono focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
-                        <span className="col-span-1 text-sm text-[#5a5c62] text-right font-medium data-mono">{fmt(amt)}</span>
+                          className="col-span-3 px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white data-num focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
+                        <span className="col-span-1 text-sm text-[#5a5c62] text-right font-medium data-num">{fmt(amt)}</span>
                         <button type="button" onClick={() => removeItem(p.id, item.tempId)}
                           disabled={itemsByProject[p.id].length <= 1} aria-label="Remove item" className="tap col-span-1 text-gray-500 hover:text-red-500 disabled:opacity-20 text-lg leading-none text-center">×</button>
                       </div>
@@ -290,15 +290,15 @@ export function CombinedInvoiceForm({ client, projects, bizSettings }: Props) {
       {/* Summary */}
       <div className="bg-white rounded-xl border border-[#e0e0e3] shadow-card p-6 space-y-2 text-sm">
         {billableProjects.map(p => (
-          <div key={p.id} className="flex justify-between text-[#5a5c62]"><span>{p.title}</span><span className="data-mono">{fmt(projectSubtotal(p.id))}</span></div>
+          <div key={p.id} className="flex justify-between text-[#5a5c62]"><span>{p.title}</span><span className="data-num">{fmt(projectSubtotal(p.id))}</span></div>
         ))}
-        <div className="flex justify-between text-[#5a5c62] pt-2 border-t border-[#f0f0f2]"><span>Subtotal</span><span className="data-mono">{fmt(subtotal)}</span></div>
-        {discountAmount > 0 && <div className="flex justify-between text-[#5a5c62]"><span>Discount</span><span className="data-mono">- {fmt(discountAmount)}</span></div>}
-        {useGct && <div className="flex justify-between text-[#5a5c62]"><span>GCT (15%)</span><span className="data-mono">{fmt(gctAmount)}</span></div>}
-        {additionsNum > 0 && <div className="flex justify-between text-[#5a5c62]"><span>{additionsDesc || 'Additions'}</span><span className="data-mono">+ {fmt(additionsNum)}</span></div>}
-        <div className="flex justify-between font-bold text-[#1a1c1e] text-base pt-2 border-t border-[#e0e0e3]"><span>Total</span><span className="data-mono">{fmt(total)}</span></div>
-        {amountPaidNum > 0 && <div className="flex justify-between text-[#2a5130]"><span>Paid</span><span className="data-mono">{fmt(amountPaidNum)}</span></div>}
-        {amountPaidNum > 0 && <div className="flex justify-between font-semibold text-amber-700"><span>Owing</span><span className="data-mono">{fmt(owing)}</span></div>}
+        <div className="flex justify-between text-[#5a5c62] pt-2 border-t border-[#f0f0f2]"><span>Subtotal</span><span className="data-num">{fmt(subtotal)}</span></div>
+        {discountAmount > 0 && <div className="flex justify-between text-[#5a5c62]"><span>Discount</span><span className="data-num">- {fmt(discountAmount)}</span></div>}
+        {useGct && <div className="flex justify-between text-[#5a5c62]"><span>GCT (15%)</span><span className="data-num">{fmt(gctAmount)}</span></div>}
+        {additionsNum > 0 && <div className="flex justify-between text-[#5a5c62]"><span>{additionsDesc || 'Additions'}</span><span className="data-num">+ {fmt(additionsNum)}</span></div>}
+        <div className="flex justify-between font-bold text-[#1a1c1e] text-base pt-2 border-t border-[#e0e0e3]"><span>Total</span><span className="data-num">{fmt(total)}</span></div>
+        {amountPaidNum > 0 && <div className="flex justify-between text-[#2a5130]"><span>Paid</span><span className="data-num">{fmt(amountPaidNum)}</span></div>}
+        {amountPaidNum > 0 && <div className="flex justify-between font-semibold text-amber-700"><span>Owing</span><span className="data-num">{fmt(owing)}</span></div>}
       </div>
 
       {draftsToReplace.length > 0 && (
