@@ -272,18 +272,18 @@ export function InvoiceForm({ projects, bizSettings, invoice, editMode }: Invoic
                   placeholder={`Item ${idx + 1} — description of work`} aria-label={`Item ${idx + 1} description`}
                   className={`col-span-12 sm:col-span-5 px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]`} />
                 <label className="col-span-3 sm:col-span-2">
-                  <span className="sm:hidden block text-[11px] text-[#6b6e75] mb-0.5">Qty</span>
+                  <span className="sm:hidden block text-label text-[#6b6e75] mb-0.5">Qty</span>
                   <input type="number" inputMode="decimal" min="0.01" step="0.01" value={item.quantity} onChange={e => updateItem(item.tempId, 'quantity', e.target.value)}
                     aria-label={`Item ${idx + 1} quantity`}
-                    className="w-full px-2 sm:px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white text-center data-mono focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
+                    className="w-full px-2 sm:px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white text-center data-num focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
                 </label>
                 <label className="col-span-5 sm:col-span-3">
-                  <span className="sm:hidden block text-[11px] text-[#6b6e75] mb-0.5">Unit price</span>
+                  <span className="sm:hidden block text-label text-[#6b6e75] mb-0.5">Unit price</span>
                   <input type="number" inputMode="decimal" min="0" step="0.01" value={item.unit_price} onChange={e => updateItem(item.tempId, 'unit_price', e.target.value)}
                     placeholder="0.00" aria-label={`Item ${idx + 1} unit price`}
-                    className="w-full px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white data-mono focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
+                    className="w-full px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white data-num focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
                 </label>
-                <span className="col-span-3 sm:col-span-1 self-end sm:self-center pb-2 sm:pb-0 text-xs sm:text-sm text-[#5a5c62] text-right font-medium data-mono truncate">{fmt(amt)}</span>
+                <span className="col-span-3 sm:col-span-1 self-end sm:self-center pb-2 sm:pb-0 text-xs sm:text-sm text-[#5a5c62] text-right font-medium data-num truncate">{fmt(amt)}</span>
                 <button type="button" onClick={() => setLineItems(p => p.filter(i => i.tempId !== item.tempId))}
                   disabled={lineItems.length <= 1} aria-label={`Remove item ${idx + 1}`}
                   className="tap col-span-1 self-end sm:self-center pb-1.5 sm:pb-0 text-gray-500 hover:text-red-500 disabled:opacity-20 text-lg leading-none text-center">×</button>
@@ -330,7 +330,7 @@ export function InvoiceForm({ projects, bizSettings, invoice, editMode }: Invoic
           // Payments have their own ledger (and receipts) on the invoice page.
           <div>
             <p className="block text-sm font-medium text-[#5a5c62] mb-1">Payments</p>
-            <p className="text-sm text-[#1a1c1e]"><span className="data-mono">{fmt(amountPaidNum)}</span> received so far</p>
+            <p className="text-sm text-[#1a1c1e]"><span className="data-num">{fmt(amountPaidNum)}</span> received so far</p>
             <p className="text-xs text-[#6b6e75] mt-1">Record or remove payments on the invoice page — each one gets its own receipt.</p>
           </div>
         ) : (
@@ -345,13 +345,13 @@ export function InvoiceForm({ projects, bizSettings, invoice, editMode }: Invoic
 
       {/* Summary */}
       <div className="bg-white rounded-xl border border-[#e0e0e3] shadow-card p-6 space-y-2 text-sm">
-        <div className="flex justify-between text-[#5a5c62]"><span>Subtotal</span><span className="data-mono">{fmt(subtotal)}</span></div>
-        {discountAmount > 0 && <div className="flex justify-between text-[#5a5c62]"><span>Discount</span><span className="data-mono">- {fmt(discountAmount)}</span></div>}
-        {useGct && <div className="flex justify-between text-[#5a5c62]"><span>GCT (15%)</span><span className="data-mono">{fmt(gctAmount)}</span></div>}
-        {additionsNum > 0 && <div className="flex justify-between text-[#5a5c62]"><span>{additionsDesc || 'Additions'}</span><span className="data-mono">+ {fmt(additionsNum)}</span></div>}
-        <div className="flex justify-between font-bold text-[#1a1c1e] text-base pt-2 border-t border-[#e0e0e3]"><span>Total</span><span className="data-mono">{fmt(total)}</span></div>
-        {amountPaidNum > 0 && <div className="flex justify-between text-[#2a5130]"><span>Paid</span><span className="data-mono">{fmt(amountPaidNum)}</span></div>}
-        {amountPaidNum > 0 && <div className="flex justify-between font-semibold text-amber-700"><span>Owing</span><span className="data-mono">{fmt(owing)}</span></div>}
+        <div className="flex justify-between text-[#5a5c62]"><span>Subtotal</span><span className="data-num">{fmt(subtotal)}</span></div>
+        {discountAmount > 0 && <div className="flex justify-between text-[#5a5c62]"><span>Discount</span><span className="data-num">- {fmt(discountAmount)}</span></div>}
+        {useGct && <div className="flex justify-between text-[#5a5c62]"><span>GCT (15%)</span><span className="data-num">{fmt(gctAmount)}</span></div>}
+        {additionsNum > 0 && <div className="flex justify-between text-[#5a5c62]"><span>{additionsDesc || 'Additions'}</span><span className="data-num">+ {fmt(additionsNum)}</span></div>}
+        <div className="flex justify-between font-bold text-[#1a1c1e] text-base pt-2 border-t border-[#e0e0e3]"><span>Total</span><span className="data-num">{fmt(total)}</span></div>
+        {amountPaidNum > 0 && <div className="flex justify-between text-[#2a5130]"><span>Paid</span><span className="data-num">{fmt(amountPaidNum)}</span></div>}
+        {amountPaidNum > 0 && <div className="flex justify-between font-semibold text-amber-700"><span>Owing</span><span className="data-num">{fmt(owing)}</span></div>}
       </div>
 
       <div className="flex items-center gap-3">

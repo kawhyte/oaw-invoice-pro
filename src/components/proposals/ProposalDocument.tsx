@@ -1,5 +1,5 @@
 import { Document, Page, Text, View, StyleSheet, Image } from '@react-pdf/renderer'
-import { SERIF, SANS, MONO, DARK, BRONZE, BRONZE_TINT, LIME, W, MUT, LINE } from '@/components/pdf/brand'
+import { SERIF, SANS, DARK, BRONZE, BRONZE_TINT, LIME, W, MUT, LINE } from '@/components/pdf/brand'
 import { groupByCategory } from '@/lib/proposals'
 import type { BusinessSettings, ProposalSnapshot } from '@/types'
 
@@ -24,28 +24,28 @@ const S = StyleSheet.create({
   },
   billLabel: { fontSize: 8, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 6 },
   clientName: { fontSize: 14, fontFamily: SERIF, fontWeight: 'bold', color: DARK, marginBottom: 2 },
-  clientSub: { fontSize: 9, color: MUT, marginTop: 2, maxWidth: 220 },
+  clientSub: { fontSize: 10, color: MUT, marginTop: 2, maxWidth: 220 },
   metaRow: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', marginBottom: 4 },
   mLabel: { fontSize: 8, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: 0.5, width: 88, textAlign: 'right', marginRight: 12 },
-  mValue: { fontSize: 9, fontFamily: MONO, fontWeight: 500, color: DARK, width: 115, textAlign: 'right' },
+  mValue: { fontSize: 10, fontFamily: SANS, fontWeight: 600, color: DARK, width: 115, textAlign: 'right' },
 
   divider: { marginLeft: 48, marginRight: 48, borderBottomWidth: 1, borderBottomColor: LINE, marginBottom: 16 },
 
   scopeWrap: { paddingLeft: 48, paddingRight: 48, marginBottom: 16 },
   scopeTitle: { fontSize: 13, fontFamily: SERIF, fontWeight: 'bold', color: DARK, marginBottom: 6 },
-  scopeText: { fontSize: 9, color: '#374151', lineHeight: 1.5 },
+  scopeText: { fontSize: 10, color: '#374151', lineHeight: 1.5 },
 
   tableWrap: { paddingLeft: 48, paddingRight: 48 },
   thRow: { flexDirection: 'row', backgroundColor: BRONZE, paddingTop: 8, paddingBottom: 8, paddingLeft: 10, paddingRight: 10 },
   tdRow: { flexDirection: 'row', paddingTop: 9, paddingBottom: 9, paddingLeft: 10, paddingRight: 10, borderBottomWidth: 1, borderBottomColor: '#f0f0f0' },
   tdRowAlt: { flexDirection: 'row', backgroundColor: LIME, paddingTop: 9, paddingBottom: 9, paddingLeft: 10, paddingRight: 10, borderBottomWidth: 1, borderBottomColor: '#f0f0f0' },
-  c1: { flex: 4 },
+  c1: { flex: 5 },
   cPrice: { flex: 2, textAlign: 'right' },
   cQty: { flex: 1, textAlign: 'center' },
   cTotal: { flex: 2, textAlign: 'right' },
   th: { fontSize: 8, color: W, fontFamily: SANS, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 },
-  td: { fontSize: 9, color: '#374151' },
-  tdNum: { fontSize: 9, color: '#374151', fontFamily: MONO },
+  td: { fontSize: 10, color: '#374151' },
+  tdNum: { fontSize: 10, color: '#374151', fontFamily: SANS },
   sectionRow: {
     flexDirection: 'row', backgroundColor: LIME, paddingTop: 6, paddingBottom: 6, paddingLeft: 10, paddingRight: 10,
     borderBottomWidth: 1, borderBottomColor: '#e0e0e3',
@@ -54,19 +54,19 @@ const S = StyleSheet.create({
 
   totalsWrap: { paddingLeft: 48, paddingRight: 48, marginTop: 4 },
   tLine: { flexDirection: 'row', justifyContent: 'flex-end', paddingTop: 3, paddingBottom: 3 },
-  tLabel: { width: 130, fontSize: 9, color: MUT, textAlign: 'right', marginRight: 14 },
-  tValue: { width: 110, fontSize: 9, fontFamily: MONO, color: '#374151', textAlign: 'right' },
+  tLabel: { width: 130, fontSize: 10, color: MUT, textAlign: 'right', marginRight: 14 },
+  tValue: { width: 110, fontSize: 10, fontFamily: SANS, color: '#374151', textAlign: 'right' },
   grandBand: {
     marginTop: 8, marginLeft: 48, marginRight: 48, backgroundColor: BRONZE_TINT,
     flexDirection: 'row', justifyContent: 'space-between', paddingTop: 11, paddingBottom: 11, paddingLeft: 14, paddingRight: 14,
   },
   grandLabel: { fontSize: 11, fontFamily: SERIF, fontWeight: 'bold', color: BRONZE },
-  grandValue: { fontSize: 11, fontFamily: MONO, fontWeight: 500, color: BRONZE },
+  grandValue: { fontSize: 11, fontFamily: SANS, fontWeight: 600, color: BRONZE },
 
   notesWrap: { paddingLeft: 48, paddingRight: 48, marginTop: 24 },
   validText: { fontSize: 11, fontFamily: SERIF, fontWeight: 'bold', color: DARK, marginBottom: 4 },
   notesLabel: { fontSize: 8, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 10, marginBottom: 3 },
-  notesText: { fontSize: 9, color: MUT },
+  notesText: { fontSize: 10, color: MUT },
 
   footer: { position: 'absolute', bottom: 28, left: 48, right: 48, borderTopWidth: 1, borderTopColor: LINE, paddingTop: 8 },
   footerText: { fontSize: 7.5, color: '#9ca3af', textAlign: 'center' },

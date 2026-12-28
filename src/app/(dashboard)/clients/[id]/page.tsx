@@ -50,7 +50,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
           <div className="flex items-center gap-2 mt-2">
             <h1 className="font-serif text-2xl font-bold text-[#1a1c1e]">{c.name}</h1>
             {c.currency && (
-              <span className="text-xs font-mono bg-[#f8f9fa] border border-[#e0e0e3] px-2 py-0.5 rounded-full text-[#5a5c62]">
+              <span className="text-label data-num bg-[#f8f9fa] border border-[#e0e0e3] px-2 py-0.5 rounded-full text-[#5a5c62]">
                 {c.currency}
               </span>
             )}
@@ -133,10 +133,10 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-3">
-                        <span className="font-mono text-sm font-medium text-[#1a1c1e]">{inv.invoice_number}</span>
+                        <span className="data-num text-sm font-medium text-[#1a1c1e]">{inv.invoice_number}</span>
                         <StatusChip status={effectiveInvoiceStatus(inv)} />
                         {inv.project_id === null && (
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">Combined</span>
+                          <span className="text-label px-2 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">Combined</span>
                         )}
                       </div>
                       {combinedProjects.length > 0 && (
@@ -144,9 +144,9 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
                       )}
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="font-mono text-sm text-[#1a1c1e]">{fmtMoney(inv.total, inv.currency)}</p>
+                      <p className="data-num text-sm text-[#1a1c1e]">{fmtMoney(inv.total, inv.currency)}</p>
                       {owing > 0 && (
-                        <p className="font-mono text-xs text-[#715a3e]">{fmtMoney(owing, inv.currency)} owing</p>
+                        <p className="data-num text-xs text-[#715a3e]">{fmtMoney(owing, inv.currency)} owing</p>
                       )}
                     </div>
                   </Link>

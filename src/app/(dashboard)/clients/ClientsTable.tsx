@@ -32,7 +32,7 @@ export function ClientsTable({ clients }: { clients: Client[] }) {
                       {client.company && <p className="text-sm text-[#5a5c62]">{client.company}</p>}
                     </div>
                     {client.currency && (
-                      <span className="text-xs font-mono bg-[#f8f9fa] border border-[#e0e0e3] px-2 py-0.5 rounded-full text-[#5a5c62]">
+                      <span className="text-label data-num bg-[#f8f9fa] border border-[#e0e0e3] px-2 py-0.5 rounded-full text-[#5a5c62]">
                         {client.currency}
                       </span>
                     )}
@@ -46,10 +46,10 @@ export function ClientsTable({ clients }: { clients: Client[] }) {
               <table className="w-full">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Company</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+                    <th className="px-6 py-3 text-left text-label font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                    <th className="px-6 py-3 text-left text-label font-medium text-gray-500 uppercase tracking-wider">Company</th>
+                    <th className="px-6 py-3 text-left text-label font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                    <th className="px-6 py-3 text-left text-label font-medium text-gray-500 uppercase tracking-wider">Phone</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">

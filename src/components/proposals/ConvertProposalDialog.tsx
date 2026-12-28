@@ -42,7 +42,7 @@ export function ConvertProposalDialog({ proposalId, recipientName, isNewClient, 
           <ul className="text-sm text-[#1a1c1e] mt-2 space-y-1 list-disc pl-5">
             <li>{isNewClient ? <>New client <b>{recipientName}</b></> : <>Uses client <b>{recipientName}</b></>}</li>
             <li>A project, marked In Progress</li>
-            <li>A draft invoice for <span className="data-mono">{total}</span></li>
+            <li>A draft invoice for <span className="data-num">{total}</span></li>
             {drawingCount > 0 && <li>{drawingCount} drawing{drawingCount === 1 ? '' : 's'} moved to the project, unlocking when the invoice is paid</li>}
           </ul>
           <p className="text-xs text-[#6b6e75] mt-2">The proposal becomes read-only.</p>

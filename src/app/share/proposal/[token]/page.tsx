@@ -70,7 +70,7 @@ export default async function ProposalSharePage({ params }: { params: Promise<{ 
 
       <main className="max-w-3xl mx-auto px-4 py-8 space-y-6">
         <div>
-          <p className="text-xs text-[#6b6e75] data-mono">{p.proposal_number} · Version {latest.version} · {longDate(latest.sent_at)}</p>
+          <p className="text-xs text-[#6b6e75] data-num">{p.proposal_number} · Version {latest.version} · {longDate(latest.sent_at)}</p>
           <h1 className="text-2xl font-bold text-[#1a1c1e] mt-1 break-words">{snap.title}</h1>
           <p className="text-[#5a5c62] text-sm mt-1">Prepared for {snap.recipient_name}</p>
           {(snap.job_type || snap.location_address) && (
@@ -126,34 +126,34 @@ export default async function ProposalSharePage({ params }: { params: Promise<{ 
           <div className="p-5 space-y-5">
             {groups.map(g => (
               <div key={g.label}>
-                {showGroups && <h3 className="text-xs font-semibold text-[#715a3e] uppercase tracking-wide mb-2">{g.label}</h3>}
+                {showGroups && <h3 className="text-label font-semibold text-[#715a3e] uppercase tracking-wide mb-2">{g.label}</h3>}
                 <div className="divide-y divide-gray-100">
                   {g.items.map((item, i) => (
                     <div key={i} className="flex items-start justify-between gap-3 py-2">
                       <div className="min-w-0">
                         <p className="text-sm text-[#1a1c1e] break-words">{item.description}</p>
-                        <p className="text-xs text-[#6b6e75] data-mono">{item.quantity} × {fmt(item.unit_price)}</p>
+                        <p className="text-xs text-[#6b6e75] data-num">{item.quantity} × {fmt(item.unit_price)}</p>
                       </div>
-                      <span className="text-sm text-[#1a1c1e] data-mono shrink-0">{fmt(item.amount)}</span>
+                      <span className="text-sm text-[#1a1c1e] data-num shrink-0">{fmt(item.amount)}</span>
                     </div>
                   ))}
                 </div>
               </div>
             ))}
             <div className="border-t border-[#e0e0e3] pt-3 space-y-1.5 text-sm">
-              <div className="flex justify-between text-[#5a5c62]"><span>Subtotal</span><span className="data-mono">{fmt(snap.subtotal)}</span></div>
+              <div className="flex justify-between text-[#5a5c62]"><span>Subtotal</span><span className="data-num">{fmt(snap.subtotal)}</span></div>
               {snap.discount_amount > 0 && (
                 <div className="flex justify-between text-[#5a5c62]">
                   <span>Discount{snap.discount_type === 'percentage' ? ` (${snap.discount_value}%)` : ''}</span>
-                  <span className="data-mono">- {fmt(snap.discount_amount)}</span>
+                  <span className="data-num">- {fmt(snap.discount_amount)}</span>
                 </div>
               )}
-              {snap.gct_rate > 0 && <div className="flex justify-between text-[#5a5c62]"><span>GCT (15%)</span><span className="data-mono">{fmt(snap.gct_amount)}</span></div>}
+              {snap.gct_rate > 0 && <div className="flex justify-between text-[#5a5c62]"><span>GCT (15%)</span><span className="data-num">{fmt(snap.gct_amount)}</span></div>}
               {snap.additions_amount > 0 && (
-                <div className="flex justify-between gap-3 text-[#5a5c62]"><span className="min-w-0 break-words">{snap.additions_description || 'Additions'}</span><span className="data-mono shrink-0">+ {fmt(snap.additions_amount)}</span></div>
+                <div className="flex justify-between gap-3 text-[#5a5c62]"><span className="min-w-0 break-words">{snap.additions_description || 'Additions'}</span><span className="data-num shrink-0">+ {fmt(snap.additions_amount)}</span></div>
               )}
               <div className="flex justify-between font-bold text-[#1a1c1e] text-base pt-2 border-t border-[#e0e0e3]">
-                <span>Total</span><span className="data-mono">{fmt(snap.total)}</span>
+                <span>Total</span><span className="data-num">{fmt(snap.total)}</span>
               </div>
             </div>
           </div>

@@ -8,7 +8,6 @@ import { Font } from '@react-pdf/renderer'
 const FONT_DIR = path.join(process.cwd(), 'public', 'fonts')
 export const SERIF = 'LibreCaslon'
 export const SANS = 'Hanken'
-export const MONO = 'JetBrainsMono'
 
 Font.register({
   family: SERIF,
@@ -23,13 +22,6 @@ Font.register({
   fonts: [
     { src: path.join(FONT_DIR, 'HankenGrotesk-Regular.ttf') },
     { src: path.join(FONT_DIR, 'HankenGrotesk-SemiBold.ttf'), fontWeight: 600 },
-  ],
-})
-Font.register({
-  family: MONO,
-  fonts: [
-    { src: path.join(FONT_DIR, 'JetBrainsMono-Regular.ttf') },
-    { src: path.join(FONT_DIR, 'JetBrainsMono-Medium.ttf'), fontWeight: 500 },
   ],
 })
 // Keep long descriptions from being hyphenated mid-word.

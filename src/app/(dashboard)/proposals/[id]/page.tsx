@@ -71,7 +71,7 @@ export default async function ProposalDetailPage({ params }: { params: Promise<{
           <StatusChip status={status} />
           {p.changes_requested_at && (status === 'sent' || status === 'revised') && <StatusChip status="changes" />}
           {unsentChanges && (
-            <span className="text-xs px-2 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">Unsent changes</span>
+            <span className="text-label px-2 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">Unsent changes</span>
           )}
         </div>
         <div className="min-w-0">
@@ -149,26 +149,26 @@ export default async function ProposalDetailPage({ params }: { params: Promise<{
             <div className="p-4 sm:p-6 space-y-5">
               {groupByCategory(shown.items).map(g => (
                 <div key={g.label}>
-                  <h3 className="text-xs font-semibold text-[#715a3e] uppercase tracking-wide mb-1">{g.label}</h3>
+                  <h3 className="text-label font-semibold text-[#715a3e] uppercase tracking-wide mb-1">{g.label}</h3>
                   <div className="divide-y divide-gray-100">
                     {g.items.map((item, i) => (
                       <div key={i} className="flex items-start justify-between gap-3 py-2">
                         <div className="min-w-0">
                           <p className="text-sm text-[#1a1c1e] break-words">{item.description}</p>
-                          <p className="text-xs text-[#6b6e75] data-mono">{item.quantity} × {fmt(item.unit_price)}</p>
+                          <p className="text-xs text-[#6b6e75] data-num">{item.quantity} × {fmt(item.unit_price)}</p>
                         </div>
-                        <span className="text-sm data-mono text-[#1a1c1e] shrink-0">{fmt(item.amount)}</span>
+                        <span className="text-sm data-num text-[#1a1c1e] shrink-0">{fmt(item.amount)}</span>
                       </div>
                     ))}
                   </div>
                 </div>
               ))}
               <div className="border-t border-[#e0e0e3] pt-3 space-y-1.5 text-sm">
-                <div className="flex justify-between text-[#5a5c62]"><span>Subtotal</span><span className="data-mono">{fmt(shown.subtotal)}</span></div>
-                {shown.discount_amount > 0 && <div className="flex justify-between text-[#5a5c62]"><span>Discount</span><span className="data-mono">- {fmt(shown.discount_amount)}</span></div>}
-                {shown.gct_rate > 0 && <div className="flex justify-between text-[#5a5c62]"><span>GCT (15%)</span><span className="data-mono">{fmt(shown.gct_amount)}</span></div>}
-                {shown.additions_amount > 0 && <div className="flex justify-between gap-3 text-[#5a5c62]"><span className="truncate">{shown.additions_description || 'Additions'}</span><span className="data-mono shrink-0">+ {fmt(shown.additions_amount)}</span></div>}
-                <div className="flex justify-between font-bold text-[#1a1c1e] text-base pt-2 border-t border-[#e0e0e3]"><span>Total</span><span className="data-mono">{fmt(shown.total)}</span></div>
+                <div className="flex justify-between text-[#5a5c62]"><span>Subtotal</span><span className="data-num">{fmt(shown.subtotal)}</span></div>
+                {shown.discount_amount > 0 && <div className="flex justify-between text-[#5a5c62]"><span>Discount</span><span className="data-num">- {fmt(shown.discount_amount)}</span></div>}
+                {shown.gct_rate > 0 && <div className="flex justify-between text-[#5a5c62]"><span>GCT (15%)</span><span className="data-num">{fmt(shown.gct_amount)}</span></div>}
+                {shown.additions_amount > 0 && <div className="flex justify-between gap-3 text-[#5a5c62]"><span className="truncate">{shown.additions_description || 'Additions'}</span><span className="data-num shrink-0">+ {fmt(shown.additions_amount)}</span></div>}
+                <div className="flex justify-between font-bold text-[#1a1c1e] text-base pt-2 border-t border-[#e0e0e3]"><span>Total</span><span className="data-num">{fmt(shown.total)}</span></div>
               </div>
               {shown.notes && <p className="text-sm text-[#5a5c62] whitespace-pre-wrap break-words border-t border-gray-100 pt-3">{shown.notes}</p>}
             </div>

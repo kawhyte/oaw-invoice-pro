@@ -1,7 +1,7 @@
 import { Document, Page, Text, View, StyleSheet, Image } from '@react-pdf/renderer'
 import type { BusinessSettings, PaymentMethod } from '@/types'
 
-import { SERIF, SANS, MONO, DARK, BRONZE, BRONZE_TINT, LIME, W, MUT, LINE } from '@/components/pdf/brand'
+import { SERIF, SANS, DARK, BRONZE, BRONZE_TINT, LIME, W, MUT, LINE } from '@/components/pdf/brand'
 import { PAYMENT_METHOD_LABELS } from '@/lib/paymentMethods'
 
 // Payment receipt PDF — same Atelier look as the invoice (header band, bronze
@@ -17,7 +17,7 @@ const S = StyleSheet.create({
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start',
   },
   hTitle: { fontSize: 34, fontFamily: SERIF, fontWeight: 'bold', color: W, letterSpacing: 2 },
-  hNumber: { fontSize: 10, fontFamily: MONO, color: W, opacity: 0.75, marginTop: 6 },
+  hNumber: { fontSize: 10, fontFamily: SANS, color: W, opacity: 0.75, marginTop: 6 },
   hRight: { alignItems: 'flex-end' },
   hLogo: { maxWidth: 110, maxHeight: 44, objectFit: 'contain', marginBottom: 4 },
   hBiz: { fontSize: 11, fontFamily: SANS, fontWeight: 600, color: W, marginBottom: 2 },
@@ -29,10 +29,10 @@ const S = StyleSheet.create({
   },
   label: { fontSize: 8, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 6 },
   clientName: { fontSize: 14, fontFamily: SERIF, fontWeight: 'bold', color: DARK, marginBottom: 2 },
-  clientSub: { fontSize: 9, color: MUT, marginTop: 2 },
+  clientSub: { fontSize: 10, color: MUT, marginTop: 2 },
   metaRow: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', marginBottom: 4 },
   mLabel: { fontSize: 8, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: 0.5, width: 88, textAlign: 'right', marginRight: 12 },
-  mValue: { fontSize: 9, fontFamily: MONO, fontWeight: 500, color: DARK, width: 115, textAlign: 'right' },
+  mValue: { fontSize: 10, fontFamily: SANS, fontWeight: 600, color: DARK, width: 115, textAlign: 'right' },
 
   divider: { marginLeft: 48, marginRight: 48, borderBottomWidth: 1, borderBottomColor: LINE, marginBottom: 18 },
 
@@ -43,15 +43,15 @@ const S = StyleSheet.create({
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
   },
   amountLabel: { fontSize: 12, fontFamily: SERIF, fontWeight: 'bold', color: BRONZE },
-  amountValue: { fontSize: 20, fontFamily: MONO, fontWeight: 500, color: BRONZE },
+  amountValue: { fontSize: 20, fontFamily: SANS, fontWeight: 600, color: BRONZE },
   detailRow: { marginLeft: 48, marginRight: 48, flexDirection: 'row', backgroundColor: LIME, paddingTop: 10, paddingBottom: 10, paddingLeft: 18, paddingRight: 18 },
   detailCell: { flex: 1 },
   detailValue: { fontSize: 10, color: DARK },
 
   totalsWrap: { paddingLeft: 48, paddingRight: 48, marginTop: 22 },
   tLine: { flexDirection: 'row', justifyContent: 'flex-end', paddingTop: 3, paddingBottom: 3 },
-  tLabel: { width: 150, fontSize: 9, color: MUT, textAlign: 'right', marginRight: 14 },
-  tValue: { width: 120, fontSize: 9, fontFamily: MONO, color: '#374151', textAlign: 'right' },
+  tLabel: { width: 150, fontSize: 10, color: MUT, textAlign: 'right', marginRight: 14 },
+  tValue: { width: 120, fontSize: 10, fontFamily: SANS, color: '#374151', textAlign: 'right' },
   tStrong: { fontWeight: 500, color: DARK },
 
   paidStamp: { marginTop: 10, marginLeft: 48, marginRight: 48, flexDirection: 'row', justifyContent: 'flex-end' },
@@ -60,7 +60,7 @@ const S = StyleSheet.create({
   thankWrap: { paddingLeft: 48, paddingRight: 48, marginTop: 28 },
   thankText: { fontSize: 14, fontFamily: SERIF, fontWeight: 'bold', color: DARK, marginBottom: 4 },
   notesLabel: { fontSize: 8, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 10, marginBottom: 3 },
-  notesText: { fontSize: 9, color: MUT },
+  notesText: { fontSize: 10, color: MUT },
 
   footer: { position: 'absolute', bottom: 28, left: 48, right: 48, borderTopWidth: 1, borderTopColor: LINE, paddingTop: 8 },
   footerText: { fontSize: 7.5, color: '#9ca3af', textAlign: 'center' },

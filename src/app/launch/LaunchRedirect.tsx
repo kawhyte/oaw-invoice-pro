@@ -28,7 +28,7 @@ export function LaunchRedirect() {
       <button
         type="button"
         onClick={() => location.replace('/dashboard')}
-        className="px-4 py-1.5 rounded-full border border-[#a88763]/60 text-xs text-[#f5ede4] hover:bg-[#a88763]/20"
+        className="px-4 py-1.5 rounded-full border border-[#a88763]/60 text-label text-[#f5ede4] hover:bg-[#a88763]/20"
       >
         Try again
       </button>

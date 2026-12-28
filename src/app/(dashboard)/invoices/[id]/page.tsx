@@ -85,7 +85,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
             <h1 className="font-serif text-2xl font-bold text-[#1a1c1e]">{invoice.invoice_number}</h1>
             <StatusChip status={effectiveInvoiceStatus(invoice)} />
             {isCombined && (
-              <span className="text-xs px-2 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">
+              <span className="text-label px-2 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">
                 Combined · {sections.length} projects
               </span>
             )}
@@ -181,16 +181,16 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
                       <tr key={item.id}>
                         <td className="px-4 sm:px-6 py-3 text-sm text-[#1a1c1e] break-words">
                           {item.description}
-                          <div className="sm:hidden text-xs text-[#6b6e75] data-mono mt-0.5">{item.quantity} × {fmt(item.unit_price)}</div>
+                          <div className="sm:hidden text-xs text-[#6b6e75] data-num mt-0.5">{item.quantity} × {fmt(item.unit_price)}</div>
                         </td>
-                        <td className="hidden sm:table-cell px-6 py-3 text-sm text-[#5a5c62] text-center data-mono">{item.quantity}</td>
-                        <td className="hidden sm:table-cell px-6 py-3 text-sm text-[#5a5c62] text-right data-mono">{fmt(item.unit_price)}</td>
-                        <td className="px-4 sm:px-6 py-3 text-sm font-medium text-[#1a1c1e] text-right data-mono whitespace-nowrap align-top">{fmt(item.amount)}</td>
+                        <td className="hidden sm:table-cell px-6 py-3 text-sm text-[#5a5c62] text-center data-num">{item.quantity}</td>
+                        <td className="hidden sm:table-cell px-6 py-3 text-sm text-[#5a5c62] text-right data-num">{fmt(item.unit_price)}</td>
+                        <td className="px-4 sm:px-6 py-3 text-sm font-medium text-[#1a1c1e] text-right data-num whitespace-nowrap align-top">{fmt(item.amount)}</td>
                       </tr>
                     ))}
                     <tr>
                       <td colSpan={3} className="px-4 sm:px-6 py-2 text-xs text-[#6b6e75] text-right">{sec.title} subtotal</td>
-                      <td className="px-4 sm:px-6 py-2 text-sm font-semibold text-[#1a1c1e] text-right data-mono whitespace-nowrap">{fmt(sec.subtotal)}</td>
+                      <td className="px-4 sm:px-6 py-2 text-sm font-semibold text-[#1a1c1e] text-right data-num whitespace-nowrap">{fmt(sec.subtotal)}</td>
                     </tr>
                   </Fragment>
                 ))
@@ -198,11 +198,11 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
                   <tr key={item.id}>
                     <td className="px-4 sm:px-6 py-3 text-sm text-[#1a1c1e] break-words">
                       {item.description}
-                      <div className="sm:hidden text-xs text-[#6b6e75] data-mono mt-0.5">{item.quantity} × {fmt(item.unit_price)}</div>
+                      <div className="sm:hidden text-xs text-[#6b6e75] data-num mt-0.5">{item.quantity} × {fmt(item.unit_price)}</div>
                     </td>
-                    <td className="hidden sm:table-cell px-6 py-3 text-sm text-[#5a5c62] text-center data-mono">{item.quantity}</td>
-                    <td className="hidden sm:table-cell px-6 py-3 text-sm text-[#5a5c62] text-right data-mono">{fmt(item.unit_price)}</td>
-                    <td className="px-4 sm:px-6 py-3 text-sm font-medium text-[#1a1c1e] text-right data-mono whitespace-nowrap align-top">{fmt(item.amount)}</td>
+                    <td className="hidden sm:table-cell px-6 py-3 text-sm text-[#5a5c62] text-center data-num">{item.quantity}</td>
+                    <td className="hidden sm:table-cell px-6 py-3 text-sm text-[#5a5c62] text-right data-num">{fmt(item.unit_price)}</td>
+                    <td className="px-4 sm:px-6 py-3 text-sm font-medium text-[#1a1c1e] text-right data-num whitespace-nowrap align-top">{fmt(item.amount)}</td>
                   </tr>
                 ))}
           </tbody>
@@ -213,23 +213,23 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
         <div className="px-4 sm:px-6 py-4 border-t border-gray-100">
           <div className="flex justify-end">
             <div className="space-y-1.5 text-sm w-full sm:w-56">
-              <div className="flex justify-between text-[#5a5c62]"><span>Subtotal</span><span className="data-mono">{fmt(invoice.subtotal)}</span></div>
+              <div className="flex justify-between text-[#5a5c62]"><span>Subtotal</span><span className="data-num">{fmt(invoice.subtotal)}</span></div>
               {invoice.discount_value > 0 && (
                 <div className="flex justify-between text-[#5a5c62]">
                   <span>Discount {invoice.discount_type === 'percentage' ? `(${invoice.discount_value}%)` : ''}</span>
-                  <span className="data-mono">- {fmt(discountAmountFor(invoice.subtotal, invoice.discount_type, invoice.discount_value))}</span>
+                  <span className="data-num">- {fmt(discountAmountFor(invoice.subtotal, invoice.discount_type, invoice.discount_value))}</span>
                 </div>
               )}
-              {(invoice.gct_rate ?? 0) > 0 && <div className="flex justify-between text-[#5a5c62]"><span>GCT (15%)</span><span className="data-mono">{fmt(invoice.gct_amount ?? 0)}</span></div>}
+              {(invoice.gct_rate ?? 0) > 0 && <div className="flex justify-between text-[#5a5c62]"><span>GCT (15%)</span><span className="data-num">{fmt(invoice.gct_amount ?? 0)}</span></div>}
               {invoice.additions_amount > 0 && (
                 <div className="flex justify-between text-[#5a5c62]">
                   <span>{invoice.additions_description || 'Additions'}</span>
-                  <span className="data-mono">+ {fmt(invoice.additions_amount)}</span>
+                  <span className="data-num">+ {fmt(invoice.additions_amount)}</span>
                 </div>
               )}
-              <div className="flex justify-between font-bold text-[#1a1c1e] text-base pt-2 border-t border-[#e0e0e3]"><span>Total</span><span className="data-mono">{fmt(invoice.total)}</span></div>
-              <div className="flex justify-between text-[#2a5130]"><span>Paid</span><span className="data-mono">{fmt(invoice.amount_paid)}</span></div>
-              <div className="flex justify-between font-semibold text-amber-700"><span>Owing</span><span className="data-mono">{fmt(owing)}</span></div>
+              <div className="flex justify-between font-bold text-[#1a1c1e] text-base pt-2 border-t border-[#e0e0e3]"><span>Total</span><span className="data-num">{fmt(invoice.total)}</span></div>
+              <div className="flex justify-between text-[#2a5130]"><span>Paid</span><span className="data-num">{fmt(invoice.amount_paid)}</span></div>
+              <div className="flex justify-between font-semibold text-amber-700"><span>Owing</span><span className="data-num">{fmt(owing)}</span></div>
             </div>
           </div>
         </div>

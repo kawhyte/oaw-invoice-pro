@@ -104,7 +104,7 @@ export function TaskChecklist({ projectId, tasks, projectStatus }: Props) {
             <input type="date" value={dueDate} onChange={e => setDueDate(e.target.value)}
               className="flex-1 px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
             <input type="number" min="0" step="0.01" value={cost} onChange={e => setCost(e.target.value)} placeholder="Cost (optional)"
-              className="flex-1 px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white placeholder:text-[#6b6e75] data-mono focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
+              className="flex-1 px-3 py-2 border border-[#e0e0e3] rounded-lg text-sm text-[#1a1c1e] bg-white placeholder:text-[#6b6e75] data-num focus:outline-none focus:ring-1 focus:ring-[#715a3e] focus:border-[#715a3e]" />
             <button type="submit" disabled={isPending || !title.trim()}
               className="px-4 py-2 text-sm bg-[#715a3e] text-white rounded-lg hover:bg-[#8b7355] disabled:opacity-50 whitespace-nowrap">
               Add
@@ -135,7 +135,7 @@ export function TaskChecklist({ projectId, tasks, projectStatus }: Props) {
                           {formatDue(task.due_date)}
                         </span>
                       )}
-                      {task.cost != null && <span className="data-mono">{formatCost(Number(task.cost))}</span>}
+                      {task.cost != null && <span className="data-num">{formatCost(Number(task.cost))}</span>}
                     </div>
                   )}
                 </div>

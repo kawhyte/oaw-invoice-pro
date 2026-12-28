@@ -120,8 +120,8 @@ export function PaymentsPanel({ invoiceId, invoiceNumber, currency, total, amoun
         <div>
           <h2 className="label-caps">Payments</h2>
           <p className="text-sm text-[#5a5c62] mt-1">
-            <span className="data-mono text-[#2a5130]">{fmt(amountPaid)}</span> paid of <span className="data-mono">{fmt(total)}</span>
-            {owing > 0 && <> · <span className="data-mono font-semibold text-amber-700">{fmt(owing)}</span> owing</>}
+            <span className="data-num text-[#2a5130]">{fmt(amountPaid)}</span> paid of <span className="data-num">{fmt(total)}</span>
+            {owing > 0 && <> · <span className="data-num font-semibold text-amber-700">{fmt(owing)}</span> owing</>}
           </p>
         </div>
         {owing > 0 && !formOpen && (
@@ -137,7 +137,7 @@ export function PaymentsPanel({ invoiceId, invoiceNumber, currency, total, amoun
           <div>
             <label className="block text-sm font-medium text-[#5a5c62] mb-1">Amount received ({currency})</label>
             <input type="number" inputMode="decimal" min="0.01" step="0.01" max={owing} required value={amount}
-              onChange={e => setAmount(e.target.value)} className={`${INPUT} data-mono`} />
+              onChange={e => setAmount(e.target.value)} className={`${INPUT} data-num`} />
           </div>
           <div>
             <label className="block text-sm font-medium text-[#5a5c62] mb-1">Date received</label>
@@ -175,11 +175,11 @@ export function PaymentsPanel({ invoiceId, invoiceNumber, currency, total, amoun
               <li key={p.id} className={`px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap ${fresh ? 'bg-[#f5ede4]/60' : ''}`}>
                 <div className="flex-1 min-w-[10rem]">
                   <p className="text-sm text-[#1a1c1e]">
-                    <span className="data-mono font-medium">{fmt(p.amount)}</span>
+                    <span className="data-num font-medium">{fmt(p.amount)}</span>
                     <span className="text-[#5a5c62]"> · {fmtDay(p.paid_on)}{p.method ? ` · ${PAYMENT_METHOD_LABELS[p.method]}` : ''}</span>
                   </p>
                   <p className="text-xs text-[#6b6e75] mt-0.5 break-words">
-                    {p.receipt_number ? <span className="data-mono">{p.receipt_number}</span> : 'Earlier payments (recorded before receipts)'}
+                    {p.receipt_number ? <span className="data-num">{p.receipt_number}</span> : 'Earlier payments (recorded before receipts)'}
                     {p.receipt_number && p.note ? ` · ${p.note}` : ''}
                   </p>
                 </div>

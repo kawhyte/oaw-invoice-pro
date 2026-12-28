@@ -79,7 +79,7 @@ export function ProposalList({ proposals, totalCount, page, pageSize, initialQue
                 <Link key={p.id} href={`/proposals/${p.id}`}
                   className="block rounded-xl border border-[#e0e0e3] shadow-[0px_4px_20px_rgba(26,28,30,0.04)] p-4 hover:bg-[#f8f9fa] transition-colors min-w-0">
                   <div className="flex justify-between items-start gap-2 mb-1.5">
-                    <span className="font-mono font-medium text-[#1a1c1e]">{p.proposal_number}</span>
+                    <span className="data-num font-medium text-[#1a1c1e]">{p.proposal_number}</span>
                     <div className="flex flex-wrap justify-end gap-1">
                       {p.changes_requested_at && (eff === 'sent' || eff === 'revised') && <StatusChip status="changes" />}
                       <StatusChip status={eff} />
@@ -92,7 +92,7 @@ export function ProposalList({ proposals, totalCount, page, pageSize, initialQue
                       {eff === 'expired' ? `Expired ${-days} day${days === -1 ? '' : 's'} ago`
                         : open ? (days === 0 ? 'Expires today' : `Valid ${days} more day${days === 1 ? '' : 's'}`) : ''}
                     </span>
-                    <span className="font-mono text-sm text-[#1a1c1e] shrink-0">{formatMoney(p.total, p.currency)}</span>
+                    <span className="data-num text-sm text-[#1a1c1e] shrink-0">{formatMoney(p.total, p.currency)}</span>
                   </div>
                 </Link>
               )

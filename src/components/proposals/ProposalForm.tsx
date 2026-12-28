@@ -260,14 +260,14 @@ export function ProposalForm({ clients, proposal }: Props) {
                 <div className="col-span-2 sm:col-span-1">
                   <label className="block text-xs text-[#6b6e75] mb-1">Qty</label>
                   <input aria-label="Quantity" type="number" inputMode="decimal" min="0.01" step="0.01" value={item.quantity}
-                    onChange={e => updateItem(item.tempId, 'quantity', e.target.value)} className={`${INPUT} text-center data-mono`} />
+                    onChange={e => updateItem(item.tempId, 'quantity', e.target.value)} className={`${INPUT} text-center data-num`} />
                 </div>
                 <div className="col-span-4 sm:col-span-2">
                   <label className="block text-xs text-[#6b6e75] mb-1">Unit price</label>
                   <input aria-label="Unit price" type="number" inputMode="decimal" min="0" step="0.01" value={item.unit_price} placeholder="0.00"
-                    onChange={e => updateItem(item.tempId, 'unit_price', e.target.value)} className={`${INPUT} data-mono`} />
+                    onChange={e => updateItem(item.tempId, 'unit_price', e.target.value)} className={`${INPUT} data-num`} />
                 </div>
-                <div className="col-span-6 sm:col-span-2 text-right text-sm font-medium text-[#1a1c1e] data-mono pb-2 truncate">{fmt(amt)}</div>
+                <div className="col-span-6 sm:col-span-2 text-right text-sm font-medium text-[#1a1c1e] data-num pb-2 truncate">{fmt(amt)}</div>
               </div>
             )
           })}
@@ -306,11 +306,11 @@ export function ProposalForm({ clients, proposal }: Props) {
 
       {/* Summary */}
       <div className="bg-white rounded-xl border border-[#e0e0e3] shadow-card p-4 sm:p-6 space-y-2 text-sm">
-        <div className="flex justify-between text-[#5a5c62]"><span>Subtotal</span><span className="data-mono">{fmt(subtotal)}</span></div>
-        {discountAmount > 0 && <div className="flex justify-between text-[#5a5c62]"><span>Discount</span><span className="data-mono">- {fmt(discountAmount)}</span></div>}
-        {useGct && <div className="flex justify-between text-[#5a5c62]"><span>GCT (15%)</span><span className="data-mono">{fmt(gctAmount)}</span></div>}
-        {additionsNum > 0 && <div className="flex justify-between gap-3 text-[#5a5c62]"><span className="truncate">{additionsDesc || 'Additions'}</span><span className="data-mono shrink-0">+ {fmt(additionsNum)}</span></div>}
-        <div className="flex justify-between font-bold text-[#1a1c1e] text-base pt-2 border-t border-[#e0e0e3]"><span>Total</span><span className="data-mono">{fmt(total)}</span></div>
+        <div className="flex justify-between text-[#5a5c62]"><span>Subtotal</span><span className="data-num">{fmt(subtotal)}</span></div>
+        {discountAmount > 0 && <div className="flex justify-between text-[#5a5c62]"><span>Discount</span><span className="data-num">- {fmt(discountAmount)}</span></div>}
+        {useGct && <div className="flex justify-between text-[#5a5c62]"><span>GCT (15%)</span><span className="data-num">{fmt(gctAmount)}</span></div>}
+        {additionsNum > 0 && <div className="flex justify-between gap-3 text-[#5a5c62]"><span className="truncate">{additionsDesc || 'Additions'}</span><span className="data-num shrink-0">+ {fmt(additionsNum)}</span></div>}
+        <div className="flex justify-between font-bold text-[#1a1c1e] text-base pt-2 border-t border-[#e0e0e3]"><span>Total</span><span className="data-num">{fmt(total)}</span></div>
       </div>
 
       <div className="flex items-center gap-3">

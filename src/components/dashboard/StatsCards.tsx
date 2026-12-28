@@ -40,7 +40,7 @@ export function StatsCards({ owedByCurrency, overdue, invoiced30ByCurrency, acti
           ) : (
             card.values.map(v => (
               <div key={v.currency}>
-                <p className={`text-xl font-bold data-mono ${card.color}`}>{fmt(v.value, v.currency)}</p>
+                <p className={`text-xl font-bold data-num ${card.color}`}>{fmt(v.value, v.currency)}</p>
               </div>
             ))
           )}
@@ -48,7 +48,7 @@ export function StatsCards({ owedByCurrency, overdue, invoiced30ByCurrency, acti
       ))}
       <div className="bg-white rounded-xl border border-[#e0e0e3] shadow-card p-5">
         <p className="label-caps mb-2">Active Projects</p>
-        <p className={`text-xl font-bold data-mono ${activeProjects === 0 ? 'text-gray-300' : 'text-gray-900'}`}>
+        <p className={`text-xl font-bold data-num ${activeProjects === 0 ? 'text-gray-300' : 'text-gray-900'}`}>
           {activeProjects === 0 ? '—' : activeProjects}
         </p>
       </div>

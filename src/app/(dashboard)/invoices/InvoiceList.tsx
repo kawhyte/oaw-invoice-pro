@@ -90,9 +90,9 @@ export function InvoiceList({ invoices, totalCount, page, pageSize, initialQuery
                     className="block bg-white rounded-xl border border-[#e0e0e3] shadow-[0px_4px_20px_rgba(26,28,30,0.04)] p-4">
                     <div className="flex justify-between items-start mb-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-medium text-[#1a1c1e]">{invoice.invoice_number}</span>
+                        <span className="data-num font-medium text-[#1a1c1e]">{invoice.invoice_number}</span>
                         {invoice.project_id === null && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">Combined</span>
+                          <span className="text-label px-1.5 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">Combined</span>
                         )}
                       </div>
                       <StatusChip status={effectiveInvoiceStatus(invoice)} />
@@ -106,12 +106,12 @@ export function InvoiceList({ invoices, totalCount, page, pageSize, initialQuery
                     )}
                     <div className="flex justify-between text-sm">
                       <div>
-                        <p className="text-[10px] font-semibold tracking-widest uppercase text-[#6b6e75] mb-0.5">Total</p>
-                        <p className="font-mono">{invoice.currency} {Number(invoice.total).toLocaleString()}</p>
+                        <p className="text-[11px] font-semibold tracking-widest uppercase text-[#6b6e75] mb-0.5">Total</p>
+                        <p className="data-num">{invoice.currency} {Number(invoice.total).toLocaleString()}</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-[10px] font-semibold tracking-widest uppercase text-[#6b6e75] mb-0.5">Owing</p>
-                        <p className="font-mono text-[#715a3e]">{invoice.currency} {Number(owing).toLocaleString()}</p>
+                        <p className="text-[11px] font-semibold tracking-widest uppercase text-[#6b6e75] mb-0.5">Owing</p>
+                        <p className="data-num text-[#715a3e]">{invoice.currency} {Number(owing).toLocaleString()}</p>
                       </div>
                     </div>
                     <div className="mt-3 flex justify-end">
@@ -140,11 +140,11 @@ export function InvoiceList({ invoices, totalCount, page, pageSize, initialQuery
                     const owing = inv.total - inv.amount_paid
                     return (
                       <tr key={inv.id} onClick={() => router.push(`/invoices/${inv.id}`)} className="hover:bg-[#f8f9fa] cursor-pointer transition-colors">
-                        <td className="px-4 py-4 text-sm font-medium text-[#1a1c1e] data-mono whitespace-nowrap">
+                        <td className="px-4 py-4 text-sm font-medium text-[#1a1c1e] data-num whitespace-nowrap">
                           <span className="inline-flex items-center gap-2">
                             {inv.invoice_number}
                             {inv.project_id === null && (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">Combined</span>
+                              <span className="text-label px-1.5 py-0.5 rounded-full bg-[#f5ede4] border border-[#715a3e]/20 text-[#715a3e] font-medium">Combined</span>
                             )}
                           </span>
                         </td>
@@ -155,8 +155,8 @@ export function InvoiceList({ invoices, totalCount, page, pageSize, initialQuery
                             : (inv.projects?.job_type ?? '—')}
                         </td>
                         <td className="hidden xl:table-cell px-4 py-4 text-sm text-[#6b6e75] max-w-32 truncate">{inv.projects?.location_address ?? '—'}</td>
-                        <td className="px-4 py-4 text-sm font-medium text-[#1a1c1e] text-right data-mono whitespace-nowrap">{fmt(inv.total, inv.currency)}</td>
-                        <td className={`px-4 py-4 text-sm font-medium text-right data-mono whitespace-nowrap ${owing > 0 ? 'text-amber-700' : 'text-gray-500'}`}>{fmt(owing, inv.currency)}</td>
+                        <td className="px-4 py-4 text-sm font-medium text-[#1a1c1e] text-right data-num whitespace-nowrap">{fmt(inv.total, inv.currency)}</td>
+                        <td className={`px-4 py-4 text-sm font-medium text-right data-num whitespace-nowrap ${owing > 0 ? 'text-amber-700' : 'text-gray-500'}`}>{fmt(owing, inv.currency)}</td>
                         <td className="px-4 py-4">
                           <StatusChip status={effectiveInvoiceStatus(inv)} />
                         </td>

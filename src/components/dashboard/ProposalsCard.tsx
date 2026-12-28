@@ -34,13 +34,13 @@ export function ProposalsCard({ proposals, today }: { proposals: ProposalAlertRo
             <Link key={p.id} href={`/proposals/${p.id}`} className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 hover:bg-[#f8f9fa] transition-colors">
               <div className="min-w-0">
                 <p className="text-sm font-medium text-[#1a1c1e] truncate">
-                  <span className="font-mono">{p.proposal_number}</span> · {p.recipient_name}
+                  <span className="data-num">{p.proposal_number}</span> · {p.recipient_name}
                 </p>
                 <p className={`text-xs ${p.changes_requested_at ? 'text-amber-700' : days <= 2 ? 'text-[#93000a]' : 'text-[#6b6e75]'}`}>
                   {p.changes_requested_at ? 'Asked for changes' : days === 0 ? 'Expires today' : `Expires in ${days} day${days === 1 ? '' : 's'}`}
                 </p>
               </div>
-              <span className="text-sm font-mono text-[#1a1c1e] shrink-0">{formatMoney(p.total, p.currency)}</span>
+              <span className="text-sm data-num text-[#1a1c1e] shrink-0">{formatMoney(p.total, p.currency)}</span>
             </Link>
           )
         })}
